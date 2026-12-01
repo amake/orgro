@@ -18,7 +18,8 @@
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:label="${displayName}">
+        android:label="${displayName}"
+        android:localeConfig="@xml/locales_config">
         <activity
             android:name=".CaptureActivity"
             android:exported="true"
