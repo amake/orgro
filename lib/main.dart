@@ -17,6 +17,8 @@ import 'package:orgro/theme.dart';
 final startKey = GlobalKey<StartPageState>();
 
 void main() async {
+  initializeTimezoneFallback();
+
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'google_fonts',

@@ -30,6 +30,10 @@ const kAgendaNotificationsChannel = 'com.madlonkay.orgro.agenda';
 const kAgendaNotificationsActionView = 'com.madlonkay.orgro.agenda.view';
 const kAgendaNotificationsAndroidIcon = 'ic_notification';
 
+void initializeTimezoneFallback() {
+  tz.setLocalLocation(tz.UTC);
+}
+
 Future<TimezoneInfo> syncTimezone() async {
   if (!tz.timeZoneDatabase.isInitialized) {
     tz.initializeTimeZones();
