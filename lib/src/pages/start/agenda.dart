@@ -31,8 +31,8 @@ class _AgendaBodyState extends State<AgendaBody>
   Future<List<AgendaItemSource>>? _agendaData;
   Future<void>? _notificationsUpdate;
 
-  var today = DateTime.now().startOfDay();
-  var timezone = tz.local.name;
+  var _today = DateTime.now().startOfDay();
+  var _timezone = tz.local.name;
 
   void _refresh() {
     final prefs = Preferences.of(context, .agenda);
@@ -46,7 +46,7 @@ class _AgendaBodyState extends State<AgendaBody>
     ).then((files) => files.whereType<ParsedOrgFileInfo>());
     _agendaData = parsedFiles.then(
       (files) => files
-          .expand((f) => getAgendaSections(f, now: today))
+          .expand((f) => getAgendaSections(f, now: _today))
           .toList(growable: false),
     );
     _notificationsUpdate = parsedFiles.then((files) async {
@@ -104,7 +104,7 @@ class _AgendaBodyState extends State<AgendaBody>
             // memory if the user scrolls very far through an agenda with many
             // items, but testing on iOS shows negligible impact.
             final iter = CachingIterable(
-              agendaItemsFromSources(snapshot.data!, now: today).iterator,
+              agendaItemsFromSources(snapshot.data!, now: _today).iterator,
             );
 
             // The time format is always in 24-hour format, regardless of
@@ -198,13 +198,13 @@ class _AgendaBodyState extends State<AgendaBody>
         .then((tzInfo) => tzInfo.identifier)
         .onError((e, s) {
           debugPrint('Failed to sync timezone: $e\n$s');
-          return timezone;
+          return _timezone;
         });
     final newToday = DateTime.now().startOfDay();
     if (!shouldRefreshAgenda(
-      today: today,
+      today: _today,
       now: newToday,
-      timezone: timezone,
+      timezone: _timezone,
       currentTimezone: currentTimezone,
     )) {
       return;
@@ -212,8 +212,8 @@ class _AgendaBodyState extends State<AgendaBody>
 
     if (!mounted) return;
     setState(() {
-      today = newToday;
-      timezone = currentTimezone;
+      _today = newToday;
+      _timezone = currentTimezone;
       _refresh();
     });
   }
