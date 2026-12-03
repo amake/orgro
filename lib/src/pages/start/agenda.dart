@@ -9,6 +9,7 @@ import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/components/layout.dart';
 import 'package:orgro/src/components/lifecycle.dart';
 import 'package:orgro/src/data_source.dart';
+import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/navigation.dart';
 import 'package:orgro/src/pages/start/util.dart';
 import 'package:orgro/src/preferences.dart';
@@ -34,7 +35,7 @@ class _AgendaBodyState extends State<AgendaBody>
   var _today = DateTime.now().startOfDay();
   var _timezone = tz.local.name;
 
-  void _refresh() {
+  void _refresh({String? syncedTimezone}) {
     final prefs = Preferences.of(context, .agenda);
     final accessibleDirs = Preferences.of(
       context,
@@ -44,12 +45,20 @@ class _AgendaBodyState extends State<AgendaBody>
     final parsedFiles = Future.wait(
       prefs.agendaFileJsons.map((e) => parseAgendaFileJson(e, accessibleDirs)),
     ).then((files) => files.whereType<ParsedOrgFileInfo>());
-    _agendaData = parsedFiles.then(
+    final timezoneSync = syncedTimezone == null
+        ? _refreshTimezone()
+        : Future.value(syncedTimezone);
+    final refreshedFiles = timezoneSync.then((timezoneName) {
+      _timezone = timezoneName;
+      _today = DateTime.now().startOfDay();
+      return parsedFiles;
+    });
+    _agendaData = refreshedFiles.then(
       (files) => files
           .expand((f) => getAgendaSections(f, now: _today))
           .toList(growable: false),
     );
-    _notificationsUpdate = parsedFiles.then((files) async {
+    _notificationsUpdate = refreshedFiles.then((files) async {
       if (!prefs.agendaOSNotificationsEnabled) return;
 
       for (final file in files) {
@@ -193,17 +202,17 @@ class _AgendaBodyState extends State<AgendaBody>
     );
   }
 
+  Future<String> _refreshTimezone() async =>
+      await syncTimezone().then((tzInfo) => tzInfo.identifier).onError((e, s) {
+        logError(e, s);
+        return _timezone;
+      });
+
   Future<void> _refreshForCurrentDateAndTimezone() async {
-    final currentTimezone = await syncTimezone()
-        .then((tzInfo) => tzInfo.identifier)
-        .onError((e, s) {
-          debugPrint('Failed to sync timezone: $e\n$s');
-          return _timezone;
-        });
-    final newToday = DateTime.now().startOfDay();
+    final currentTimezone = await _refreshTimezone();
     if (!shouldRefreshAgenda(
       today: _today,
-      now: newToday,
+      now: DateTime.now().startOfDay(),
       timezone: _timezone,
       currentTimezone: currentTimezone,
     )) {
@@ -211,11 +220,7 @@ class _AgendaBodyState extends State<AgendaBody>
     }
 
     if (!mounted) return;
-    setState(() {
-      _today = newToday;
-      _timezone = currentTimezone;
-      _refresh();
-    });
+    setState(() => _refresh(syncedTimezone: currentTimezone));
   }
 
   void _openAgendaItem(OrgTree section, DataSource dataSource) {
