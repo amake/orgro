@@ -153,7 +153,7 @@ void main() {
           DateTime(2024, 6, 15),
           null,
         );
-        expect(result, testValue('foo [2024-06-15 Sat|]'));
+        expect(result, testValue('foo [2024-06-15 Sat]|'));
       });
       test('Date with empty selection', () async {
         final result = await insertDate(
@@ -162,7 +162,7 @@ void main() {
           DateTime(2024, 6, 20),
           null,
         );
-        expect(result, testValue('foo bar[2024-06-20 Thu|]'));
+        expect(result, testValue('foo bar[2024-06-20 Thu]|'));
       });
       test('Date empty', () async {
         final result = await insertDate(
@@ -171,7 +171,7 @@ void main() {
           DateTime(2024, 6, 20),
           null,
         );
-        expect(result, testValue('[2024-06-20 Thu|]'));
+        expect(result, testValue('[2024-06-20 Thu]|'));
       });
       test('Date with time', () async {
         final result = await insertDate(
@@ -180,7 +180,7 @@ void main() {
           DateTime(2024, 6, 15),
           TimeOfDay(hour: 14, minute: 30),
         );
-        expect(result, testValue('foo [2024-06-15 Sat 14:30|]'));
+        expect(result, testValue('foo [2024-06-15 Sat 14:30]|'));
       });
       test('Active date with time', () async {
         final result = await insertDate(
@@ -189,7 +189,7 @@ void main() {
           DateTime(2024, 6, 15),
           TimeOfDay(hour: 14, minute: 30),
         );
-        expect(result, testValue('foo <2024-06-15 Sat 14:30|>'));
+        expect(result, testValue('foo <2024-06-15 Sat 14:30>|'));
       });
     });
     group('Encrypt', () {

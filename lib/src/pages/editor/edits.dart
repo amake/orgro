@@ -92,7 +92,7 @@ Future<TextEditingValue?> insertDate(
       .replaced(value.selection, replacement)
       .copyWith(
         selection: TextSelection.collapsed(
-          offset: value.selection.baseOffset + replacement.length - 1,
+          offset: value.selection.baseOffset + replacement.length,
         ),
       );
 }
