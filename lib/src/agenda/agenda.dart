@@ -796,7 +796,7 @@ Iterable<AgendaSpan> expandDate(
         int.parse(delay.value) *
         switch ((delay.prefix, keyword?.content)) {
           ('-', 'DEADLINE:') => -1,
-          ('-', 'SCHEDULED:') || ('--', 'SCHEDULED:') => 1,
+          ('-' || '--', 'SCHEDULED:') => 1,
           _ => 0,
         };
     return dt.addModifier(delayValue!, delay.unit);
