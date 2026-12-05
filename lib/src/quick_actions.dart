@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/assets.dart';
 import 'package:orgro/src/components/remembered_files.dart';
 import 'package:orgro/src/debug.dart';
@@ -100,14 +99,13 @@ class _QuickActionsState extends State<QuickActions> {
     _quickActions.setShortcutItems(<qa.ShortcutItem>[
       qa.ShortcutItem(
         type: QuickAction.newDocument.name,
-        localizedTitle: AppLocalizations.of(context)!.quickActionNewDocument,
+        localizedTitle: context.l10n.quickActionNewDocument,
         icon: QuickAction.newDocument.name.toSnakeCase(),
       ),
       if (pin != null)
         qa.ShortcutItem(
           type: QuickAction.topPin.name,
-          localizedTitle: AppLocalizations.of(context)!
-              .quickActionTopPin(pin.name),
+          localizedTitle: context.l10n.quickActionTopPin(pin.name),
           icon: QuickAction.topPin.name.toSnakeCase(),
         ),
     ]);

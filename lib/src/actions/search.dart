@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/actions/filter.dart';
 import 'package:orgro/src/components/bottom.dart';
 import 'package:orgro/src/components/view_settings.dart';
@@ -213,8 +212,7 @@ class SearchField extends StatelessWidget {
                                 cursorColor: theme.colorScheme.secondary,
                                 onSubmitted: onSubmitted,
                                 decoration: InputDecoration(
-                                  hintText: AppLocalizations.of(context)!
-                                      .hintTextSearch,
+                                  hintText: context.l10n.hintTextSearch,
                                   border: InputBorder.none,
                                   prefixIcon: IconTheme.merge(
                                     data: isError
@@ -264,7 +262,7 @@ class SearchField extends StatelessWidget {
               child: IconTheme.merge(
                 data: iconTheme,
                 child: IconButton(
-                  tooltip: AppLocalizations.of(context)!.tooltipClearSearch,
+                  tooltip: context.l10n.tooltipClearSearch,
                   // Icons.clear looks too much like Icons.close so we substitute
                   // Icons.cancel, which is the same but the X is in a circle.
                   icon: const Icon(Icons.cancel),
@@ -328,7 +326,7 @@ class _SearchResultsNavigationState extends State<_SearchResultsNavigation> {
       children: [
         _DisablableMiniFloatingActionButton(
           heroTag: 'prevSearchHitFAB',
-          tooltip: AppLocalizations.of(context)!.tooltipPreviousSearchHit,
+          tooltip: context.l10n.tooltipPreviousSearchHit,
           onPressed: _keys.isEmpty ? null : () => _scrollToRelativeIndex(-1),
           child: const Icon(Icons.keyboard_arrow_up),
         ),
@@ -339,9 +337,8 @@ class _SearchResultsNavigationState extends State<_SearchResultsNavigation> {
               padding: const EdgeInsets.all(4),
               child: Text(
                 _i == -1
-                    ? AppLocalizations.of(context)!.searchHits(_keys.length)
-                    : AppLocalizations.of(context)!
-                          .searchResultSelection(_i + 1, _keys.length),
+                    ? context.l10n.searchHits(_keys.length)
+                    : context.l10n.searchResultSelection(_i + 1, _keys.length),
                 textAlign: TextAlign.center,
                 style: DefaultTextStyle.of(context).style.copyWith(
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -352,7 +349,7 @@ class _SearchResultsNavigationState extends State<_SearchResultsNavigation> {
         ),
         _DisablableMiniFloatingActionButton(
           heroTag: 'nextSearchHitFAB',
-          tooltip: AppLocalizations.of(context)!.tooltipNextSearchHit,
+          tooltip: context.l10n.tooltipNextSearchHit,
           onPressed: _keys.isEmpty ? null : () => _scrollToRelativeIndex(1),
           child: const Icon(Icons.keyboard_arrow_down),
         ),

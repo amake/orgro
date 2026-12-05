@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:open_file/open_file.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/attachments.dart';
 import 'package:orgro/src/cache.dart';
 import 'package:orgro/src/components/dialogs.dart';
@@ -52,10 +51,7 @@ extension LinkHandler on DocumentPageState {
       );
       if (handled) return true;
       if (mounted) {
-        showErrorSnackBar(
-          context,
-          AppLocalizations.of(context)!.errorLinkNotHandled(url),
-        );
+        showErrorSnackBar(context, context.l10n.errorLinkNotHandled(url));
       }
     } catch (e, s) {
       logError(e, s);
@@ -81,7 +77,7 @@ extension LinkHandler on DocumentPageState {
       debugPrint('Unsupported data source: ${dataSource.runtimeType}');
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.errorLinkNotHandled(fileLink.toString()),
+        context.l10n.errorLinkNotHandled(fileLink.toString()),
       );
       return false;
     }
@@ -104,7 +100,7 @@ extension LinkHandler on DocumentPageState {
           dirIdentifier: dataSource.rootDirIdentifier!,
         ),
       ),
-      dialogTitle: AppLocalizations.of(context)!.searchingProgressDialogTitle,
+      dialogTitle: context.l10n.searchingProgressDialogTitle,
       onCancel: () => cancelFindFileForId(requestId: requestId),
     );
 
@@ -114,7 +110,7 @@ extension LinkHandler on DocumentPageState {
     if (foundFile == null) {
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.errorExternalIdNotFound(targetId),
+        context.l10n.errorExternalIdNotFound(targetId),
       );
       return false;
     } else {
@@ -131,7 +127,7 @@ extension LinkHandler on DocumentPageState {
       debugPrint('Unsupported data source: ${dataSource.runtimeType}');
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.errorLinkNotHandled(fileLink.toString()),
+        context.l10n.errorLinkNotHandled(fileLink.toString()),
       );
       return false;
     }
@@ -154,7 +150,7 @@ extension LinkHandler on DocumentPageState {
           dirIdentifier: dataSource.rootDirIdentifier!,
         ),
       ),
-      dialogTitle: AppLocalizations.of(context)!.searchingProgressDialogTitle,
+      dialogTitle: context.l10n.searchingProgressDialogTitle,
       onCancel: () => cancelFindFileWithNamePrefix(requestId: requestId),
     );
 
@@ -164,7 +160,7 @@ extension LinkHandler on DocumentPageState {
     if (foundFile == null) {
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.errorFileNamePrefixNotFound(namePrefix),
+        context.l10n.errorFileNamePrefixNotFound(namePrefix),
       );
       return false;
     } else {
@@ -192,7 +188,7 @@ extension LinkHandler on DocumentPageState {
 
     final (:succeeded, result: resolved!) = await progressTask(
       context,
-      dialogTitle: AppLocalizations.of(context)!.searchingProgressDialogTitle,
+      dialogTitle: context.l10n.searchingProgressDialogTitle,
       task: source.resolveRelative(fileLink.body),
     );
 
@@ -244,14 +240,10 @@ extension LinkHandler on DocumentPageState {
   void showDirectoryPermissionsSnackBar(BuildContext context) =>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!
-                .snackbarMessageNeedsDirectoryPermissions,
-          ),
+          content: Text(context.l10n.snackbarMessageNeedsDirectoryPermissions),
           action: canResolveRelativeLinks == true
               ? SnackBarAction(
-                  label: AppLocalizations.of(context)!.snackbarActionGrantAccess
-                      .toUpperCase(),
+                  label: context.l10n.snackbarActionGrantAccess.toUpperCase(),
                   onPressed: () => doPickDirectory(context),
                 )
               : null,

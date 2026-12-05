@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuItem<VoidCallback> fullWidthMenuItem(
   BuildContext context, {
@@ -11,7 +11,7 @@ PopupMenuItem<VoidCallback> fullWidthMenuItem(
   return CheckedPopupMenuItem<VoidCallback>(
     checked: enabled,
     value: () => onChanged(!enabled),
-    child: Text(AppLocalizations.of(context)!.menuItemFullWidth),
+    child: Text(context.l10n.menuItemFullWidth),
   );
 }
 
@@ -28,7 +28,7 @@ class FullWidthButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipFullWidth,
+      tooltip: context.l10n.tooltipFullWidth,
       icon: Transform.rotate(angle: pi / 2, child: const Icon(Icons.expand)),
       color: enabled ? Theme.of(context).colorScheme.secondary : null,
       onPressed: () => onChanged(!enabled),

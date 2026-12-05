@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/developer.dart';
+import 'package:orgro/src/util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const orgroVersion = String.fromEnvironment(
@@ -13,7 +13,7 @@ void openAboutDialog(BuildContext context) {
     context: context,
     builder: (context) {
       return AboutDialog(
-        applicationName: AppLocalizations.of(context)!.appTitle,
+        applicationName: context.l10n.appTitle,
         applicationVersion: orgroVersion,
         applicationIcon: const Padding(
           padding: EdgeInsets.all(8),
@@ -24,11 +24,11 @@ void openAboutDialog(BuildContext context) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _AboutItem(
-                label: AppLocalizations.of(context)!.aboutLinkSupport,
+                label: context.l10n.aboutLinkSupport,
                 onPressed: visitSupportLink,
               ),
               _AboutItem(
-                label: AppLocalizations.of(context)!.aboutLinkChangelog,
+                label: context.l10n.aboutLinkChangelog,
                 onPressed: visitChangelogLink,
               ),
             ],

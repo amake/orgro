@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 class ScrollToDocumentBoundaryAction
     extends ContextAction<ScrollToDocumentBoundaryIntent> {
@@ -41,7 +41,7 @@ class ScrollTopButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipScrollTop,
+      tooltip: context.l10n.tooltipScrollTop,
       icon: const Icon(Icons.keyboard_arrow_up),
       onPressed: Actions.handler(
         context,
@@ -57,7 +57,7 @@ PopupMenuItem<VoidCallback> scrollTopMenuItem(BuildContext context) {
       context,
       ScrollToDocumentBoundaryIntent(forward: false),
     ),
-    child: Text(AppLocalizations.of(context)!.menuItemScrollTop),
+    child: Text(context.l10n.menuItemScrollTop),
   );
 }
 
@@ -67,7 +67,7 @@ class ScrollBottomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipScrollBottom,
+      tooltip: context.l10n.tooltipScrollBottom,
       icon: const Icon(Icons.keyboard_arrow_down),
       onPressed: Actions.handler(
         context,
@@ -83,6 +83,6 @@ PopupMenuItem<VoidCallback> scrollBottomMenuItem(BuildContext context) {
       context,
       ScrollToDocumentBoundaryIntent(forward: true),
     ),
-    child: Text(AppLocalizations.of(context)!.menuItemScrollBottom),
+    child: Text(context.l10n.menuItemScrollBottom),
   );
 }

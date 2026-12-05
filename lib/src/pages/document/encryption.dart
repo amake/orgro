@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/encryption.dart';
 import 'package:orgro/src/pages/document/document.dart';
+import 'package:orgro/src/util.dart';
 
 extension EncryptionHandler on DocumentPageState {
   Future<void> decryptContent() async {
@@ -19,7 +19,7 @@ extension EncryptionHandler on DocumentPageState {
     final password = await showDialog<String>(
       context: context,
       builder: (context) => InputPasswordDialog(
-        title: AppLocalizations.of(context)!.inputDecryptionPasswordDialogTitle,
+        title: context.l10n.inputDecryptionPasswordDialogTitle,
       ),
     );
     if (password == null) return;
@@ -28,7 +28,7 @@ extension EncryptionHandler on DocumentPageState {
     final (:succeeded, :result) = await cancelableProgressTask(
       context,
       task: time('decrypt', () => compute(decrypt, (blocks, password))),
-      dialogTitle: AppLocalizations.of(context)!.decryptingProgressDialogTitle,
+      dialogTitle: context.l10n.decryptingProgressDialogTitle,
     );
     if (!succeeded || result == null) return;
 
@@ -36,10 +36,7 @@ extension EncryptionHandler on DocumentPageState {
     final toRemember = <OrgroPassword>[];
     for (final (i, cleartext) in result.indexed) {
       if (cleartext == null) {
-        showErrorSnackBar(
-          context,
-          AppLocalizations.of(context)!.errorDecryptionFailed,
-        );
+        showErrorSnackBar(context, context.l10n.errorDecryptionFailed);
         continue;
       }
       final block = blocks[i];

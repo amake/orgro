@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/data_source.dart';
 import 'package:orgro/src/pages/pages.dart';
 import 'package:orgro/src/routes/routes.dart';
+import 'package:orgro/src/util.dart';
 
 class NarrowRouteArgs {
   const NarrowRouteArgs({
@@ -81,13 +81,11 @@ class _NarrowRouteTop extends StatelessWidget {
                   child: DocumentPage(
                     metadata: DocumentMetadata(
                       layer: layer,
-                      title: AppLocalizations.of(context)!
-                          .pageTitleNarrow(dataSource.name),
+                      title: context.l10n.pageTitleNarrow(dataSource.name),
                       root: false,
                       transclusion: transclusion,
                     ),
-                    title: AppLocalizations.of(context)!
-                        .pageTitleNarrow(dataSource.name),
+                    title: context.l10n.pageTitleNarrow(dataSource.name),
                     initialQuery: viewSettings.searchQuery,
                     initialFilter: viewSettings.filterData,
                     initialTarget: args.target,

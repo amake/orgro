@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/data_source.dart';
@@ -18,7 +17,7 @@ extension CitationHandler on DocumentPageState {
     if (bibFiles.isEmpty) {
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.snackbarMessageBibliographiesNotFound,
+        context.l10n.snackbarMessageBibliographiesNotFound,
       );
       return false;
     }
@@ -29,7 +28,7 @@ extension CitationHandler on DocumentPageState {
       // OrgCitation without at least one valid key
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.snackbarMessageCitationKeysNotFound,
+        context.l10n.snackbarMessageCitationKeysNotFound,
       );
       return false;
     }
@@ -42,17 +41,14 @@ extension CitationHandler on DocumentPageState {
 
     final (:succeeded, result: entries!) = await progressTask(
       context,
-      dialogTitle: AppLocalizations.of(context)!.searchingProgressDialogTitle,
+      dialogTitle: context.l10n.searchingProgressDialogTitle,
       task: _findBibTeXEntries(bibFiles.reversed, keys, dataSource),
     );
 
     if (!mounted || !succeeded) return false;
 
     if (entries.isEmpty) {
-      showErrorSnackBar(
-        context,
-        AppLocalizations.of(context)!.snackbarMessageCitationsNotFound,
-      );
+      showErrorSnackBar(context, context.l10n.snackbarMessageCitationsNotFound);
       return false;
     }
 
@@ -63,8 +59,7 @@ extension CitationHandler on DocumentPageState {
     if (notFound.isNotEmpty) {
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!
-            .snackbarMessageSomeCitationsNotFound(notFound.join(', ')),
+        context.l10n.snackbarMessageSomeCitationsNotFound(notFound.join(', ')),
       );
     }
 

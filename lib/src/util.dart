@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:orgro/l10n/app_localizations.dart';
 
 extension IterUtils<T> on Iterable<T> {
   Iterable<R> zipMap<R, U>(Iterable<U> b, R Function(T, U) visit) sync* {
@@ -123,6 +124,8 @@ final platformShortcutKey = Platform.isIOS || Platform.isMacOS
     : LogicalKeyboardKey.control;
 
 extension GlobalPaintBounds on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this)!;
+
   Rect? get globalPaintBounds {
     if (!mounted) return null;
     try {

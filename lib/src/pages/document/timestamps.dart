@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/pages/document/document.dart';
 import 'package:orgro/src/timestamps.dart';
+import 'package:orgro/src/util.dart';
 
 extension TimestampsExtension on DocumentPageState {
   void onTimestampTap(OrgNode timestamp) async {
@@ -61,8 +61,7 @@ extension TimestampsExtension on DocumentPageState {
     final startResult = await showTimePicker(
       context: context,
       initialTime: timestamp.timeStart.toTimeOfDay(),
-      helpText: AppLocalizations.of(context)!.startTimePickerTitle
-          .toUpperCase(),
+      helpText: context.l10n.startTimePickerTitle.toUpperCase(),
     );
     if (startResult != null) {
       newTimestamp = newTimestamp.copyWith(timeStart: startResult.toOrgTime());
@@ -71,7 +70,7 @@ extension TimestampsExtension on DocumentPageState {
     final endResult = await showTimePicker(
       context: context,
       initialTime: timestamp.timeEnd.toTimeOfDay(),
-      helpText: AppLocalizations.of(context)!.endTimePickerTitle.toUpperCase(),
+      helpText: context.l10n.endTimePickerTitle.toUpperCase(),
     );
     if (endResult != null) {
       newTimestamp = newTimestamp.copyWith(timeEnd: endResult.toOrgTime());

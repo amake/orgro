@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:file_picker_writable/file_picker_writable.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/capture.dart';
 import 'package:orgro/src/data_source.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/native_search.dart';
 import 'package:orgro/src/pages/start/util.dart';
+import 'package:orgro/src/util.dart';
 
 Future<NativeDataSource?> pickFile() async =>
     FilePickerWritable().openFile(LoadedNativeDataSource.fromExternal);
@@ -150,7 +150,7 @@ mixin PlatformOpenHandler<T extends StatefulWidget> on State<T> {
   Future<void> _displayError(String message) async => showDialog<void>(
     context: context,
     builder: (context) => SimpleDialog(
-      title: Text(AppLocalizations.of(context)!.dialogTitleError),
+      title: Text(context.l10n.dialogTitleError),
       children: [ListTile(title: Text(message))],
     ),
   );

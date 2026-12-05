@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/components/layout.dart';
 import 'package:orgro/src/components/lifecycle.dart';
@@ -41,7 +40,7 @@ class _AgendaBodyState extends State<AgendaBody>
       context,
       .accessibleDirs,
     ).accessibleDirs;
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = context.l10n;
     final parsedFiles = Future.wait(
       prefs.agendaFileJsons.map((e) => parseAgendaFileJson(e, accessibleDirs)),
     ).then((files) => files.whereType<ParsedOrgFileInfo>());
@@ -127,7 +126,7 @@ class _AgendaBodyState extends State<AgendaBody>
                 style: _AgendaTime._timeStyle,
               ),
             ).toRect().width;
-            final locale = AppLocalizations.of(context)!.localeName;
+            final locale = context.l10n.localeName;
             final dateFormat = DateFormat.yMMMMEEEEd(locale);
             final theme = Theme.of(context);
             return ListView.builder(
@@ -144,7 +143,7 @@ class _AgendaBodyState extends State<AgendaBody>
                 final title =
                     section.headline.title?.toPlainText() ??
                     section.headline.rawTitle ??
-                    AppLocalizations.of(context)!.unknownAgendaTitle;
+                    context.l10n.unknownAgendaTitle;
                 final result = ConstrainForWideScreen(
                   child: ListTile(
                     leading: _AgendaTime(
@@ -336,9 +335,7 @@ class _ErrorView extends StatelessWidget {
           spacing: 16,
           children: [
             const Icon(Icons.error),
-            Text(
-              error?.toString() ?? AppLocalizations.of(context)!.errorUnknown,
-            ),
+            Text(error?.toString() ?? context.l10n.errorUnknown),
           ],
         ),
       ),
@@ -358,7 +355,7 @@ class _EmptyView extends StatelessWidget {
           spacing: 16,
           children: [
             const Icon(Icons.calendar_month),
-            Text(AppLocalizations.of(context)!.emptyAgendaMessage),
+            Text(context.l10n.emptyAgendaMessage),
           ],
         ),
       ),

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 
 class FilterChipsInput extends StatelessWidget {
   const FilterChipsInput({
@@ -36,8 +36,7 @@ class FilterChipsInput extends StatelessWidget {
               children: [
                 if (filter.customFilter.isEmpty)
                   _CustomChip(
-                    label: AppLocalizations.of(context)!.customFilterChipName
-                        .toUpperCase(),
+                    label: context.l10n.customFilterChipName.toUpperCase(),
                     onPressed: () async {
                       final newQuery = await showDialog<String>(
                         context: context,
@@ -176,7 +175,7 @@ class _KeywordChip extends StatelessWidget {
       avatar: done
           ? const Icon(Icons.check_circle)
           : const Icon(Icons.check_circle_outline),
-      tooltip: AppLocalizations.of(context)!.tooltipKeywordChip(keyword),
+      tooltip: context.l10n.tooltipKeywordChip(keyword),
       label: Text(keyword),
       onPressed: onPressed,
       onDeleted: onDeleted,
@@ -194,7 +193,7 @@ class _TagChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return InputChip(
       avatar: const Icon(Icons.label),
-      tooltip: AppLocalizations.of(context)!.tooltipTagChip(tag),
+      tooltip: context.l10n.tooltipTagChip(tag),
       label: Text(tag),
       onPressed: onPressed,
       onDeleted: onDeleted,
@@ -212,7 +211,7 @@ class _PriorityChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return InputChip(
       avatar: const Icon(Icons.tag),
-      tooltip: AppLocalizations.of(context)!.tooltipPriorityChip(priority),
+      tooltip: context.l10n.tooltipPriorityChip(priority),
       label: Text(priority),
       onPressed: onPressed,
       onDeleted: onDeleted,
@@ -245,7 +244,7 @@ class _CustomChip extends StatelessWidget {
         //
         // tooltip:
         //     label ??
-        //     AppLocalizations.of(context)!.tooltipCustomFilterQueryChip(query!),
+        //     context.l10n.tooltipCustomFilterQueryChip(query!),
         label: label != null
             ? Text(label!)
             : ConstrainedBox(

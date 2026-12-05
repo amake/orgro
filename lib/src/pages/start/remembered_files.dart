@@ -50,9 +50,7 @@ class _RememberedFilesBodyState extends State<RememberedFilesBody>
         if (sortedPins.isNotEmpty) ...[
           ConstrainForWideScreen(
             child: ListHeader(
-              title: Text(
-                AppLocalizations.of(context)!.sectionHeaderPinnedFiles,
-              ),
+              title: Text(context.l10n.sectionHeaderPinnedFiles),
             ),
           ),
           ReorderableListView.builder(
@@ -81,9 +79,7 @@ class _RememberedFilesBodyState extends State<RememberedFilesBody>
         if (sortedRecents.isNotEmpty) ...[
           ConstrainForWideScreen(
             child: ListHeader(
-              title: Text(
-                AppLocalizations.of(context)!.sectionHeaderRecentFiles,
-              ),
+              title: Text(context.l10n.sectionHeaderRecentFiles),
               trailing: _RecentFilesListSortControl(),
             ),
           ),
@@ -242,7 +238,7 @@ class _RememberedFileManagementListTile extends StatelessWidget {
     }
     final (:result, :succeeded) = await progressTask(
       context,
-      dialogTitle: AppLocalizations.of(context)!.loadingProgressDialogTitle,
+      dialogTitle: context.l10n.loadingProgressDialogTitle,
       task: _tryOurDamnedestToLoadFile(context),
     );
     if (!succeeded || result == null) return;
@@ -327,7 +323,7 @@ class _NotFoundDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.link_off, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.notFoundDialogTitle),
+      title: Text(context.l10n.notFoundDialogTitle),
       contentPadding: const EdgeInsets.all(8),
       content: SizedBox(
         width: double.maxFinite,
@@ -339,33 +335,27 @@ class _NotFoundDialog extends StatelessWidget {
               // Needs to be updated when moving to Material 3.
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
               child: dirAccessSupported
-                  ? Text(AppLocalizations.of(context)!.notFoundDialogBody)
-                  : Text(
-                      AppLocalizations.of(context)!
-                          .notFoundDialogNoDirAccessBody,
-                    ),
+                  ? Text(context.l10n.notFoundDialogBody)
+                  : Text(context.l10n.notFoundDialogNoDirAccessBody),
             ),
             if (dirAccessSupported)
               ListTile(
                 title: Text(
-                  AppLocalizations.of(context)!.notFoundDialogActionGrantAccess
-                      .toUpperCase(),
+                  context.l10n.notFoundDialogActionGrantAccess.toUpperCase(),
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
                 onTap: () => Navigator.pop(context, _NotFoundAction.grant),
               ),
             ListTile(
               title: Text(
-                AppLocalizations.of(context)!.notFoundDialogActionLocate
-                    .toUpperCase(),
+                context.l10n.notFoundDialogActionLocate.toUpperCase(),
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
               onTap: () => Navigator.pop(context, _NotFoundAction.locate),
             ),
             ListTile(
               title: Text(
-                AppLocalizations.of(context)!.notFoundDialogActionRemove
-                    .toUpperCase(),
+                context.l10n.notFoundDialogActionRemove.toUpperCase(),
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.error,
                   fontWeight: FontWeight.w500,
@@ -394,7 +384,7 @@ class RememberedFileListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = AppLocalizations.of(context)!.localeName;
+    final locale = context.l10n.localeName;
     final dateTimeFormat = DateFormat.yMd(locale).add_jm();
     return ListTile(
       titleAlignment: .center,

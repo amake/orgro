@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/data_source.dart';
 import 'package:orgro/src/debug.dart';
+import 'package:orgro/src/util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 bool _isSvg(String url) {
@@ -237,7 +237,7 @@ class _ImageError extends StatelessWidget {
       spacing: 8,
       children: [
         IconButton(
-          tooltip: AppLocalizations.of(context)!.tooltipErrorDetails,
+          tooltip: context.l10n.tooltipErrorDetails,
           padding: EdgeInsets.zero,
           visualDensity: const VisualDensity(
             horizontal: VisualDensity.minimumDensity,
@@ -267,7 +267,7 @@ class _ImageError extends StatelessWidget {
                 if (!handled && context.mounted) {
                   showErrorSnackBar(
                     context,
-                    AppLocalizations.of(context)!.errorLinkNotHandled(url),
+                    context.l10n.errorLinkNotHandled(url),
                   );
                 }
               } catch (e, s) {

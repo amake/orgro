@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/fonts.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuEntry<VoidCallback> textScaleMenuItem(
   BuildContext context, {
@@ -22,9 +22,7 @@ class TextScaleSettingListItem extends StatelessWidget {
     return ListTile(
       title: Row(
         children: [
-          Expanded(
-            child: Text(AppLocalizations.of(context)!.settingsItemTextScale),
-          ),
+          Expanded(child: Text(context.l10n.settingsItemTextScale)),
           TextSizeAdjuster(
             value: viewSettings.textScale,
             onChanged: (value) => viewSettings.textScale = value,
@@ -52,7 +50,7 @@ class FontFamilySettingListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final viewSettings = ViewSettings.of(context);
     return ListTile(
-      title: Text(AppLocalizations.of(context)!.settingsItemFontFamily),
+      title: Text(context.l10n.settingsItemFontFamily),
       subtitle: Text(viewSettings.fontFamily),
       onTap: () async {
         final selection = await _chooseFont(context, viewSettings.fontFamily);
@@ -87,7 +85,7 @@ class _TextStyleButtonState extends State<TextStyleButton>
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipTextStyle,
+      tooltip: context.l10n.tooltipTextStyle,
       icon: const Icon(Icons.format_size),
       onPressed: () =>
           Overlay.of(context).insertAll(_overlays(context).toList()),
@@ -240,7 +238,7 @@ class _TextSizeAdjusterState extends State<TextSizeAdjuster> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           IconButton(
-            tooltip: AppLocalizations.of(context)!.tooltipDecreaseTextScale,
+            tooltip: context.l10n.tooltipDecreaseTextScale,
             icon: const Icon(Icons.remove),
             onPressed: () => _setValue(_value - _kTextSizeAdjustmentIncrement),
           ),
@@ -250,7 +248,7 @@ class _TextSizeAdjusterState extends State<TextSizeAdjuster> {
                 .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
           IconButton(
-            tooltip: AppLocalizations.of(context)!.tooltipIncreaseTextScale,
+            tooltip: context.l10n.tooltipIncreaseTextScale,
             icon: const Icon(Icons.add),
             onPressed: () => _setValue(_value + _kTextSizeAdjustmentIncrement),
           ),

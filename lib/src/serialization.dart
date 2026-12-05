@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/encryption.dart';
+import 'package:orgro/src/util.dart';
 
 class OrgroSerializer extends OrgSerializer {
   static OrgroSerializer get(
@@ -85,8 +85,8 @@ Future<String?> serializeWithProgressUI(
   final (:succeeded, :result) = await cancelableProgressTask(
     context,
     dialogTitle: serializer.willEncrypt
-        ? AppLocalizations.of(context)!.encryptingProgressDialogTitle
-        : AppLocalizations.of(context)!.serializingProgressDialogTitle,
+        ? context.l10n.encryptingProgressDialogTitle
+        : context.l10n.serializingProgressDialogTitle,
     task: serialize(doc, serializer),
     onCancel: serializer.cancel,
   );

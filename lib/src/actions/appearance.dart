@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuItem<VoidCallback> appearanceMenuItem(BuildContext context) {
   return PopupMenuItem<VoidCallback>(
@@ -11,7 +11,7 @@ PopupMenuItem<VoidCallback> appearanceMenuItem(BuildContext context) {
         prefs.setThemeMode(newMode);
       }
     },
-    child: Text(AppLocalizations.of(context)!.menuItemAppearance),
+    child: Text(context.l10n.menuItemAppearance),
   );
 }
 
@@ -22,7 +22,7 @@ class AppearanceSettingListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final prefs = Preferences.of(context, PrefsAspect.appearance);
     return ListTile(
-      title: Text(AppLocalizations.of(context)!.settingsItemTheme),
+      title: Text(context.l10n.settingsItemTheme),
       subtitle: Text(prefs.themeMode.toDisplayString(context)),
       onTap: () async {
         final newMode = await _chooseThemeMode(context, prefs.themeMode);
@@ -51,8 +51,8 @@ Future<ThemeMode?> _chooseThemeMode(BuildContext context, ThemeMode current) =>
 
 extension ThemeModeDisplayString on ThemeMode {
   String toDisplayString(BuildContext context) => switch (this) {
-    ThemeMode.system => AppLocalizations.of(context)!.appearanceModeAutomatic,
-    ThemeMode.light => AppLocalizations.of(context)!.appearanceModeLight,
-    ThemeMode.dark => AppLocalizations.of(context)!.appearanceModeDark,
+    ThemeMode.system => context.l10n.appearanceModeAutomatic,
+    ThemeMode.light => context.l10n.appearanceModeLight,
+    ThemeMode.dark => context.l10n.appearanceModeDark,
   };
 }

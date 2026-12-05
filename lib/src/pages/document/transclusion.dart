@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/attachments.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/components/view_settings.dart';
@@ -11,6 +10,7 @@ import 'package:orgro/src/native_search.dart';
 import 'package:orgro/src/navigation.dart';
 import 'package:orgro/src/pages/document/document.dart';
 import 'package:orgro/src/pages/document/links.dart';
+import 'package:orgro/src/util.dart';
 
 extension TransclusionHandler on DocumentPageState {
   Widget loadTransclusion(OrgMeta meta) {
@@ -32,8 +32,7 @@ extension TransclusionHandler on DocumentPageState {
     } on Exception {
       // Wasn't a file link
       return _TransclusionError(
-        message: AppLocalizations.of(context)!
-            .errorUnsupportedLinkType(link.location),
+        message: context.l10n.errorUnsupportedLinkType(link.location),
       );
     }
   }
@@ -94,7 +93,7 @@ class _TransclusionState extends State<Transclusion> {
     assert(fileLink.scheme == 'id:');
 
     final dataSource = _dataSource;
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = context.l10n;
 
     if (dataSource is! NativeDataSource) {
       return _TransclusionError(
@@ -143,8 +142,7 @@ class _TransclusionState extends State<Transclusion> {
 
     if (!fileLink.isRelative) {
       return _TransclusionError(
-        message: AppLocalizations.of(context)!
-            .errorUnsupportedLinkType(fileLink.body),
+        message: context.l10n.errorUnsupportedLinkType(fileLink.body),
       );
     }
 
@@ -388,15 +386,13 @@ class _DirectoryPermissionsDisclosure extends StatelessWidget {
     return ListTile(
       leading: const Icon(Icons.link),
       titleAlignment: .center,
-      title: Text(AppLocalizations.of(context)!.transclusionPermissionsMessage),
+      title: Text(context.l10n.transclusionPermissionsMessage),
       trailing: TextButton(
         style: TextButton.styleFrom(
           foregroundColor: Theme.of(context).colorScheme.secondary,
         ),
         onPressed: () => doPickDirectory(context),
-        child: Text(
-          AppLocalizations.of(context)!.bannerBodyActionGrantNow.toUpperCase(),
-        ),
+        child: Text(context.l10n.bannerBodyActionGrantNow.toUpperCase()),
       ),
     );
   }

@@ -8,6 +8,7 @@ import 'package:orgro/main.dart';
 import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -45,7 +46,7 @@ class _BackgroundTasksState extends State<BackgroundTasks> {
 
   void _doInit() async {
     try {
-      final localizations = AppLocalizations.of(context)!;
+      final localizations = context.l10n;
       final workmanager = Workmanager();
       await workmanager.initialize(backgroundTaskDispatcher);
       await initNotifications(localizations);

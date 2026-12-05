@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 
 class _NicelyTimedBanner extends StatefulWidget {
   const _NicelyTimedBanner({required this.visible, required this.child});
@@ -61,19 +61,19 @@ class RemoteImagePermissionsBanner extends StatelessWidget {
     return _NicelyTimedBanner(
       visible: visible,
       child: MaterialBanner(
-        content: Text(AppLocalizations.of(context)!.bannerBodyRemoteImages),
+        content: Text(context.l10n.bannerBodyRemoteImages),
         leading: const Icon(Icons.photo),
         actions: [
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionShowAlways,
+            text: context.l10n.bannerBodyActionShowAlways,
             onPressed: () => onResult(RemoteImagesPolicy.allow, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionShowNever,
+            text: context.l10n.bannerBodyActionShowNever,
             onPressed: () => onResult(RemoteImagesPolicy.deny, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionShowOnce,
+            text: context.l10n.bannerBodyActionShowOnce,
             onPressed: () => onResult(RemoteImagesPolicy.allow, persist: false),
           ),
         ],
@@ -101,19 +101,19 @@ class DirectoryPermissionsBanner extends StatelessWidget {
     return _NicelyTimedBanner(
       visible: visible,
       child: MaterialBanner(
-        content: Text(AppLocalizations.of(context)!.bannerBodyRelativeLinks),
+        content: Text(context.l10n.bannerBodyRelativeLinks),
         leading: const Icon(Icons.link),
         actions: [
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionGrantNotNow,
+            text: context.l10n.bannerBodyActionGrantNotNow,
             onPressed: onDismiss,
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionGrantNever,
+            text: context.l10n.bannerBodyActionGrantNever,
             onPressed: onForbid,
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionGrantNow,
+            text: context.l10n.bannerBodyActionGrantNow,
             onPressed: onAllow,
           ),
         ],
@@ -137,19 +137,19 @@ class SavePermissionsBanner extends StatelessWidget {
     return _NicelyTimedBanner(
       visible: visible,
       child: MaterialBanner(
-        content: Text(AppLocalizations.of(context)!.bannerBodySaveDocument),
+        content: Text(context.l10n.bannerBodySaveDocument),
         leading: const Icon(Icons.save),
         actions: [
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionSaveAlways,
+            text: context.l10n.bannerBodyActionSaveAlways,
             onPressed: () => onResult(SaveChangesPolicy.allow, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionSaveNever,
+            text: context.l10n.bannerBodyActionSaveNever,
             onPressed: () => onResult(SaveChangesPolicy.deny, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionSaveOnce,
+            text: context.l10n.bannerBodyActionSaveOnce,
             onPressed: () => onResult(SaveChangesPolicy.allow, persist: false),
           ),
         ],
@@ -175,19 +175,19 @@ class DecryptContentBanner extends StatelessWidget {
     return _NicelyTimedBanner(
       visible: visible,
       child: MaterialBanner(
-        content: Text(AppLocalizations.of(context)!.bannerBodyDecryptContent),
+        content: Text(context.l10n.bannerBodyDecryptContent),
         leading: const Icon(Icons.lock),
         actions: [
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionDecryptNow,
+            text: context.l10n.bannerBodyActionDecryptNow,
             onPressed: onAccept,
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionDecryptNever,
+            text: context.l10n.bannerBodyActionDecryptNever,
             onPressed: () => onDeny(DecryptPolicy.deny, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionDecryptNotNow,
+            text: context.l10n.bannerBodyActionDecryptNotNow,
             onPressed: () => onDeny(DecryptPolicy.deny, persist: false),
           ),
         ],
@@ -213,19 +213,19 @@ class AddToAgendaBanner extends StatelessWidget {
     return _NicelyTimedBanner(
       visible: visible,
       child: MaterialBanner(
-        content: Text(AppLocalizations.of(context)!.bannerBodyAddToAgenda),
+        content: Text(context.l10n.bannerBodyAddToAgenda),
         leading: const Icon(Icons.calendar_month),
         actions: [
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionAgendaAdd,
+            text: context.l10n.bannerBodyActionAgendaAdd,
             onPressed: onAccept,
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionAgendaNever,
+            text: context.l10n.bannerBodyActionAgendaNever,
             onPressed: () => onDeny(.deny, persist: true),
           ),
           _BannerButton(
-            text: AppLocalizations.of(context)!.bannerBodyActionAgendaNotNow,
+            text: context.l10n.bannerBodyActionAgendaNotNow,
             onPressed: () => onDeny(.deny, persist: false),
           ),
         ],

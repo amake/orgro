@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
@@ -7,9 +7,7 @@ class ProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.pageTitleLoading),
-      ),
+      appBar: AppBar(title: Text(context.l10n.pageTitleLoading)),
       body: const Center(child: CircularProgressIndicator()),
     );
   }

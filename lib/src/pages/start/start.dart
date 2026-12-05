@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/actions/actions.dart';
 import 'package:orgro/src/assets.dart';
 import 'package:orgro/src/components/about.dart';
@@ -55,10 +54,7 @@ class StartPageState extends State<StartPage> with PlatformOpenHandler {
             .toList(growable: false),
         title: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(AppLocalizations.of(context)!.appTitle),
-            const FontPreloader(),
-          ],
+          children: [Text(context.l10n.appTitle), const FontPreloader()],
         ),
         systemOverlayStyle: .light,
       ),
@@ -93,34 +89,34 @@ class StartPageState extends State<StartPage> with PlatformOpenHandler {
         if (RememberedFiles.of(context).hasRememberedFiles) ...[
           PopupMenuItem<VoidCallback>(
             value: () => _promptAndOpenUrl(context),
-            child: Text(AppLocalizations.of(context)!.menuItemOpenUrl),
+            child: Text(context.l10n.menuItemOpenUrl),
           ),
           PopupMenuItem<VoidCallback>(
             value: () => _openOrgroManual(context),
-            child: Text(AppLocalizations.of(context)!.menuItemOrgroManual),
+            child: Text(context.l10n.menuItemOrgroManual),
           ),
           const PopupMenuDivider(),
         ],
         PopupMenuItem<VoidCallback>(
           value: () => _openSettingsScreen(context),
-          child: Text(AppLocalizations.of(context)!.menuItemSettings),
+          child: Text(context.l10n.menuItemSettings),
         ),
         if (!kReleaseMode && !kScreenshotMode) ...[
           const PopupMenuDivider(),
           if (hasRememberedFiles)
             PopupMenuItem<VoidCallback>(
               value: () => _openOrgManual(context),
-              child: Text(AppLocalizations.of(context)!.menuItemOrgManual),
+              child: Text(context.l10n.menuItemOrgManual),
             ),
           PopupMenuItem<VoidCallback>(
             value: () => _openTestFile(context),
-            child: Text(AppLocalizations.of(context)!.menuItemTestFile),
+            child: Text(context.l10n.menuItemTestFile),
           ),
         ],
         const PopupMenuDivider(),
         PopupMenuItem<VoidCallback>(
           value: () => openAboutDialog(context),
-          child: Text(AppLocalizations.of(context)!.menuItemAbout),
+          child: Text(context.l10n.menuItemAbout),
         ),
       ],
     );
@@ -132,20 +128,19 @@ class StartPageState extends State<StartPage> with PlatformOpenHandler {
       spacing: 16,
       children: [
         FloatingActionButton(
-          tooltip: AppLocalizations.of(context)!.tooltipCreateFile,
+          tooltip: context.l10n.tooltipCreateFile,
           onPressed: () => _createAndOpenFile(context),
           heroTag: 'NewFileFAB',
           mini: true,
           child: const Icon(Icons.create),
         ),
         FloatingActionButton(
-          tooltip: AppLocalizations.of(context)!.tooltipOpenFile,
+          tooltip: context.l10n.tooltipOpenFile,
           onPressed: () => loadAndRememberFile(
             context,
             progressTask(
               context,
-              dialogTitle: AppLocalizations.of(context)!
-                  .preparingProgressDialogTitle,
+              dialogTitle: context.l10n.preparingProgressDialogTitle,
               task: pickFile(),
             ).then((value) => value.result),
           ),
@@ -432,11 +427,11 @@ class _FilesAndAgendaBottomNavigationBar extends StatelessWidget {
               items: [
                 BottomNavigationBarItem(
                   icon: const Icon(Icons.folder_open),
-                  label: AppLocalizations.of(context)!.filesTabTitle,
+                  label: context.l10n.filesTabTitle,
                 ),
                 BottomNavigationBarItem(
                   icon: const Icon(Icons.calendar_month),
-                  label: AppLocalizations.of(context)!.agendaTabTitle,
+                  label: context.l10n.agendaTabTitle,
                 ),
               ],
             ),
@@ -450,9 +445,8 @@ class _FilesAndAgendaBottomNavigationBar extends StatelessWidget {
 Future<void> _createAndOpenFile(BuildContext context) async {
   final fileName = await showDialog<String>(
     context: context,
-    builder: (context) => InputFileNameDialog(
-      title: AppLocalizations.of(context)!.createFileDialogTitle,
-    ),
+    builder: (context) =>
+        InputFileNameDialog(title: context.l10n.createFileDialogTitle),
   );
   if (fileName == null || !context.mounted) return;
   final orgFileName = fileName.toLowerCase().endsWith('.org')
@@ -476,7 +470,7 @@ class _PickFileButton extends StatelessWidget {
         foregroundColor: Theme.of(context).colorScheme.onSecondary,
       ),
       onPressed: () => loadAndRememberFile(context, pickFile()),
-      child: Text(AppLocalizations.of(context)!.buttonOpenFile),
+      child: Text(context.l10n.buttonOpenFile),
     );
   }
 }
@@ -506,7 +500,7 @@ class _CreateFileButton extends StatelessWidget {
         foregroundColor: Theme.of(context).colorScheme.onSecondary,
       ),
       onPressed: () => _createAndOpenFile(context),
-      child: Text(AppLocalizations.of(context)!.buttonCreateFile),
+      child: Text(context.l10n.buttonCreateFile),
     );
   }
 }
@@ -522,7 +516,7 @@ class _OpenUrlButton extends StatelessWidget {
         foregroundColor: Theme.of(context).colorScheme.onSecondary,
       ),
       onPressed: () => _promptAndOpenUrl(context),
-      child: Text(AppLocalizations.of(context)!.buttonOpenUrl),
+      child: Text(context.l10n.buttonOpenUrl),
     );
   }
 }
@@ -534,7 +528,7 @@ class _OrgManualButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () => _openOrgManual(context),
-      child: Text(AppLocalizations.of(context)!.buttonOpenOrgManual),
+      child: Text(context.l10n.buttonOpenOrgManual),
     );
   }
 }
@@ -546,7 +540,7 @@ class _OrgroManualButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () => _openOrgroManual(context),
-      child: Text(AppLocalizations.of(context)!.buttonOpenOrgroManual),
+      child: Text(context.l10n.buttonOpenOrgroManual),
     );
   }
 }
@@ -570,7 +564,7 @@ class _SupportLink extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       icon: const Icon(Icons.help),
-      label: Text(AppLocalizations.of(context)!.buttonSupport),
+      label: Text(context.l10n.buttonSupport),
       onPressed: visitSupportLink,
       style: TextButton.styleFrom(
         foregroundColor: Theme.of(context).disabledColor,
@@ -588,7 +582,7 @@ class _VersionInfoButton extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: Theme.of(context).disabledColor,
       ),
-      child: Text(AppLocalizations.of(context)!.buttonVersion(orgroVersion)),
+      child: Text(context.l10n.buttonVersion(orgroVersion)),
     );
   }
 }

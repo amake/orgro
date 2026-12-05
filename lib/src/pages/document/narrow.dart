@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/navigation.dart';
 import 'package:orgro/src/pages/document/document.dart';
 import 'package:orgro/src/statistics.dart';
+import 'package:orgro/src/util.dart';
 
 extension NarrowHandler on DocumentPageState {
   Future<void> handleInitialTarget(String? target) async {
@@ -43,7 +43,7 @@ extension NarrowHandler on DocumentPageState {
         debugPrint('No section with id: ${fileLink.body}');
         showErrorSnackBar(
           context,
-          AppLocalizations.of(context)!.errorSectionNotFound(fileLink.body),
+          context.l10n.errorSectionNotFound(fileLink.body),
         );
       }
       return;
@@ -60,10 +60,7 @@ extension NarrowHandler on DocumentPageState {
       } else {
         // It was a section query but we couldn't find the section
         debugPrint('No section for target: $target');
-        showErrorSnackBar(
-          context,
-          AppLocalizations.of(context)!.errorSectionNotFound(target),
-        );
+        showErrorSnackBar(context, context.l10n.errorSectionNotFound(target));
       }
       return;
     } catch (e) {
@@ -78,7 +75,7 @@ extension NarrowHandler on DocumentPageState {
     if (isLineNumberSearch(target)) {
       showErrorSnackBar(
         context,
-        AppLocalizations.of(context)!.errorUnsupportedSearchOption(target),
+        context.l10n.errorUnsupportedSearchOption(target),
       );
     } else if (isRegexpSearch(target)) {
       final pattern = parseRegexpSearch(target);
@@ -161,7 +158,7 @@ extension NarrowHandler on DocumentPageState {
           // but that's pretty annoying to do with zippers, so instead we wrap
           // it in a section just so it's not lost.
           toInsert = after.sections;
-          final headline = AppLocalizations.of(context)!.editInsertedHeadline;
+          final headline = context.l10n.editInsertedHeadline;
           final stars =
               toInsert.firstOrNull?.headline.stars ??
               (before is OrgSection

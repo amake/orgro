@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuItem<VoidCallback> wakelockMenuItem(
   BuildContext context, {
@@ -9,7 +9,7 @@ PopupMenuItem<VoidCallback> wakelockMenuItem(
   return CheckedPopupMenuItem<VoidCallback>(
     checked: enabled,
     value: () => onChanged(!enabled),
-    child: Text(AppLocalizations.of(context)!.menuItemWakelock),
+    child: Text(context.l10n.menuItemWakelock),
   );
 }
 
@@ -26,7 +26,7 @@ class WakelockButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipWakelock,
+      tooltip: context.l10n.tooltipWakelock,
       icon: const Icon(Icons.light_mode),
       color: enabled ? Theme.of(context).colorScheme.secondary : null,
       onPressed: () => onChanged(!enabled),

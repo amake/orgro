@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/app_purchase.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -356,7 +356,7 @@ class _EntitlementsSettingListItemsState
     if (!entitlements.loaded) {
       return ListTile(
         leading: const CircularProgressIndicator(),
-        title: Text(AppLocalizations.of(context)!.entitlementsLoadingItem),
+        title: Text(context.l10n.entitlementsLoadingItem),
         onLongPress: onLongPress,
       );
     }
@@ -366,7 +366,7 @@ class _EntitlementsSettingListItemsState
           ListTile(
             leading: const Icon(Icons.timer_outlined, applyTextScaling: true),
             title: Text(
-              AppLocalizations.of(context)!.entitlementsFreeTrialItem(
+              context.l10n.entitlementsFreeTrialItem(
                     entitlements.trialEnd ?? DateTime.now(),
                   ) +
                   (entitlements.sandboxed ? ' (sandbox)' : ''),
@@ -377,26 +377,21 @@ class _EntitlementsSettingListItemsState
           if (!entitlements.inTrial)
             ListTile(
               leading: const Icon(Icons.lock_outline, applyTextScaling: true),
-              title: Text(
-                AppLocalizations.of(context)!.entitlementsTrialExpiredItem,
-              ),
+              title: Text(context.l10n.entitlementsTrialExpiredItem),
               onLongPress: onLongPress,
             ),
           ListTile(
             enabled: purchaseAvailable,
             title: Text(
-              AppLocalizations.of(context)!
-                  .entitlementsPurchaseItemTitle(productDetails?.price ?? '-'),
+              context.l10n.entitlementsPurchaseItemTitle(
+                productDetails?.price ?? '-',
+              ),
             ),
-            subtitle: Text(
-              AppLocalizations.of(context)!.entitlementsPurchaseItemSubtitle,
-            ),
+            subtitle: Text(context.l10n.entitlementsPurchaseItemSubtitle),
             onTap: () => buyProduct().onError(_onError),
           ),
           ListTile(
-            title: Text(
-              AppLocalizations.of(context)!.entitlementsRestorePurchasesItem,
-            ),
+            title: Text(context.l10n.entitlementsRestorePurchasesItem),
             onTap: () => restorePurchases().onError(_onError),
             onLongPress: onLongPress,
           ),
@@ -406,13 +401,8 @@ class _EntitlementsSettingListItemsState
               Icons.workspace_premium,
               applyTextScaling: true,
             ),
-            title: Text(
-              AppLocalizations.of(context)!.entitlementsPurchasedItem,
-            ),
-            subtitle: Text(
-              AppLocalizations.of(context)!
-                  .entitlementsLegacyPurchaseItemSubtitle,
-            ),
+            title: Text(context.l10n.entitlementsPurchasedItem),
+            subtitle: Text(context.l10n.entitlementsLegacyPurchaseItemSubtitle),
             onLongPress: onLongPress,
           )
         else if (entitlements.inAppPurchase == true)
@@ -421,12 +411,8 @@ class _EntitlementsSettingListItemsState
               Icons.check_circle_outline,
               applyTextScaling: true,
             ),
-            title: Text(
-              AppLocalizations.of(context)!.entitlementsPurchasedItem,
-            ),
-            subtitle: Text(
-              AppLocalizations.of(context)!.entitlementsPurchasedItemSubtitle,
-            ),
+            title: Text(context.l10n.entitlementsPurchasedItem),
+            subtitle: Text(context.l10n.entitlementsPurchasedItemSubtitle),
             onLongPress: onLongPress,
           ),
       ],
@@ -479,7 +465,7 @@ mixin PurchaseHelper<T extends StatefulWidget> on State<T> {
     final purchaseParam = PurchaseParam(productDetails: productDetails!);
     final (succeeded: _, :result) = await progressTask(
       context,
-      dialogTitle: AppLocalizations.of(context)!.preparingProgressDialogTitle,
+      dialogTitle: context.l10n.preparingProgressDialogTitle,
       task: InAppPurchase.instance.buyNonConsumable(
         purchaseParam: purchaseParam,
       ),
@@ -503,8 +489,8 @@ class DonateSettingListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: const Icon(Icons.favorite, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.donateItemTitle),
-      subtitle: Text(AppLocalizations.of(context)!.donateItemSubtitle),
+      title: Text(context.l10n.donateItemTitle),
+      subtitle: Text(context.l10n.donateItemSubtitle),
       onTap: visitDonateLink,
     );
   }
@@ -555,31 +541,26 @@ class _LockedDialogState extends State<LockedDialog> with PurchaseHelper {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.lock_outline, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.entitlementsLockedDialogTitle),
-      content: Text(
-        AppLocalizations.of(context)!.entitlementsLockedDialogMessage,
-      ),
+      title: Text(context.l10n.entitlementsLockedDialogTitle),
+      content: Text(context.l10n.entitlementsLockedDialogMessage),
       actions: [
         DialogButton(
           onPressed: purchaseAvailable
               ? () => buyProduct().then(_close, onError: _onError)
               : null,
-          text: AppLocalizations.of(context)!
-              .entitlementsLockedDialogActionPurchase(
-                productDetails?.price ?? '-',
-              ),
+          text: context.l10n.entitlementsLockedDialogActionPurchase(
+            productDetails?.price ?? '-',
+          ),
         ),
         DialogButton(
           onPressed: purchaseAvailable
               ? () => restorePurchases().then(_close, onError: _onError)
               : null,
-          text: AppLocalizations.of(context)!
-              .entitlementsLockedDialogActionRestore,
+          text: context.l10n.entitlementsLockedDialogActionRestore,
         ),
         DialogButton(
           onPressed: visitUnlockLink,
-          text: AppLocalizations.of(context)!
-              .entitlementsLockedDialogActionMoreInfo,
+          text: context.l10n.entitlementsLockedDialogActionMoreInfo,
         ),
       ],
     );
@@ -603,7 +584,7 @@ extension _ErrorUtils<T extends StatefulWidget> on State<T> {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.dialogTitleError),
+        title: Text(context.l10n.dialogTitleError),
         content: Text(e.toString()),
       ),
     );

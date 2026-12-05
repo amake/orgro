@@ -10,6 +10,7 @@ import 'package:orgro/src/file_picker.dart';
 import 'package:orgro/src/pages/document/citations.dart';
 import 'package:orgro/src/preferences.dart';
 import 'package:orgro/src/serialization.dart';
+import 'package:orgro/src/util.dart';
 import 'package:petit_bibtex/bibtex.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -21,29 +22,26 @@ class SavePermissionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.save, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.saveChangesDialogTitle),
-      content: Text(AppLocalizations.of(context)!.bannerBodySaveDocument),
+      title: Text(context.l10n.saveChangesDialogTitle),
+      content: Text(context.l10n.bannerBodySaveDocument),
       actions: [
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.bannerBodyActionSaveOnce
-                .toUpperCase(),
+            context.l10n.bannerBodyActionSaveOnce.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.pop(context, (SaveChangesPolicy.allow, false)),
         ),
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.bannerBodyActionSaveAlways
-                .toUpperCase(),
+            context.l10n.bannerBodyActionSaveAlways.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.pop(context, (SaveChangesPolicy.allow, true)),
         ),
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.bannerBodyActionSaveNever
-                .toUpperCase(),
+            context.l10n.bannerBodyActionSaveNever.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.pop(context, (SaveChangesPolicy.deny, true)),
@@ -69,7 +67,7 @@ class SaveChangesDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.save, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.saveChangesDialogTitle),
+      title: Text(context.l10n.saveChangesDialogTitle),
       content: message == null ? null : Text(message!),
       actions: [
         ListTile(
@@ -80,9 +78,8 @@ class SaveChangesDialog extends StatelessWidget {
           onTap: () async {
             final fileName = await showDialog<String>(
               context: context,
-              builder: (context) => InputFileNameDialog(
-                title: AppLocalizations.of(context)!.saveAsDialogTitle,
-              ),
+              builder: (context) =>
+                  InputFileNameDialog(title: context.l10n.saveAsDialogTitle),
             );
             if (fileName == null || !context.mounted) return;
             final markup = await serializeWithProgressUI(
@@ -163,9 +160,9 @@ enum SaveAction { saveAs, share, discard }
 
 extension SaveActionDisplayString on SaveAction {
   String toDisplayString(BuildContext context) => switch (this) {
-    SaveAction.saveAs => AppLocalizations.of(context)!.saveActionSaveAs,
-    SaveAction.share => AppLocalizations.of(context)!.saveActionShare,
-    SaveAction.discard => AppLocalizations.of(context)!.saveActionDiscard,
+    SaveAction.saveAs => context.l10n.saveActionSaveAs,
+    SaveAction.share => context.l10n.saveActionShare,
+    SaveAction.discard => context.l10n.saveActionDiscard,
   };
 }
 
@@ -176,11 +173,11 @@ class DiscardChangesDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.warning, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.discardChangesDialogTitle),
+      title: Text(context.l10n.discardChangesDialogTitle),
       actions: [
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.discardActionDiscard.toUpperCase(),
+            context.l10n.discardActionDiscard.toUpperCase(),
             style: TextStyle(
               color: Theme.of(context).colorScheme.error,
               fontWeight: FontWeight.w500,
@@ -190,7 +187,7 @@ class DiscardChangesDialog extends StatelessWidget {
         ),
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.discardActionCancel.toUpperCase(),
+            context.l10n.discardActionCancel.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.pop(context, false),
@@ -207,17 +204,12 @@ class ConfirmResetDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.warning, applyTextScaling: true),
-      title: Text(
-        AppLocalizations.of(context)!.confirmResetPreferencesDialogTitle,
-      ),
-      content: Text(
-        AppLocalizations.of(context)!.confirmResetPreferencesDialogMessage,
-      ),
+      title: Text(context.l10n.confirmResetPreferencesDialogTitle),
+      content: Text(context.l10n.confirmResetPreferencesDialogMessage),
       actions: [
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.confirmResetPreferencesActionReset
-                .toUpperCase(),
+            context.l10n.confirmResetPreferencesActionReset.toUpperCase(),
             style: TextStyle(
               color: Theme.of(context).colorScheme.error,
               fontWeight: FontWeight.w500,
@@ -227,8 +219,7 @@ class ConfirmResetDialog extends StatelessWidget {
         ),
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.confirmResetPreferencesActionCancel
-                .toUpperCase(),
+            context.l10n.confirmResetPreferencesActionCancel.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.pop(context, false),
@@ -297,7 +288,7 @@ class _InputFileNameDialogState extends State<InputFileNameDialog> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_inited) {
-      _controller.text = AppLocalizations.of(context)!.createFileDefaultName;
+      _controller.text = context.l10n.createFileDefaultName;
       _inited = true;
     }
   }
@@ -439,7 +430,7 @@ class _InputFilterQueryDialogState extends State<InputFilterQueryDialog> {
     final history = Preferences.of(context).customFilterQueries;
     return AlertDialog(
       icon: const Icon(Icons.filter_alt, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.inputCustomFilterDialogTitle),
+      title: Text(context.l10n.inputCustomFilterDialogTitle),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -447,7 +438,7 @@ class _InputFilterQueryDialogState extends State<InputFilterQueryDialog> {
       ),
       actions: [
         DialogButton(
-          text: AppLocalizations.of(context)!.dialogActionHelp,
+          text: context.l10n.dialogActionHelp,
           onPressed: () => launchUrl(
             Uri.parse(
               'https://orgmode.org/manual/Matching-tags-and-properties.html',
@@ -457,21 +448,20 @@ class _InputFilterQueryDialogState extends State<InputFilterQueryDialog> {
         ),
         if (history.isNotEmpty)
           DialogButton(
-            text: AppLocalizations.of(context)!
-                .inputCustomFilterDialogHistoryButton,
+            text: context.l10n.inputCustomFilterDialogHistoryButton,
             onPressed: () async {
               final entry = await _pickFromHistory(context, history);
               if (entry != null) _controller.text = entry;
             },
           ),
         DialogButton(
-          text: AppLocalizations.of(context)!.dialogActionCancel,
+          text: context.l10n.dialogActionCancel,
           onPressed: () => Navigator.pop(context),
         ),
         ValueListenableBuilder(
           valueListenable: _controller,
           builder: (context, value, _) => DialogButton(
-            text: AppLocalizations.of(context)!.dialogActionConfirm,
+            text: context.l10n.dialogActionConfirm,
             onPressed: _validate(value.text)
                 ? () => _confirm(value.text)
                 : null,
@@ -536,7 +526,7 @@ class CitationsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(AppLocalizations.of(context)!.citationsDialogTitle),
+      title: Text(context.l10n.citationsDialogTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView.builder(
@@ -568,8 +558,7 @@ class CitationsDialog extends StatelessWidget {
               trailing: url == null
                   ? null
                   : IconButton(
-                      tooltip: AppLocalizations.of(context)!
-                          .citationsDialogOpenLink,
+                      tooltip: context.l10n.citationsDialogOpenLink,
                       icon: const Icon(
                         Icons.open_in_new,
                         applyTextScaling: true,
@@ -614,7 +603,7 @@ class _RecentFilesSortDialogState extends State<RecentFilesSortDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(AppLocalizations.of(context)!.recentFilesSortDialogTitle),
+      title: Text(context.l10n.recentFilesSortDialogTitle),
       content: SizedBox(
         width: 0,
         child: RadioGroup<RecentFilesSortKey>(
@@ -648,11 +637,11 @@ class _RecentFilesSortDialogState extends State<RecentFilesSortDialog> {
       ),
       actions: [
         DialogButton(
-          text: AppLocalizations.of(context)!.dialogActionCancel,
+          text: context.l10n.dialogActionCancel,
           onPressed: () => Navigator.pop(context),
         ),
         DialogButton(
-          text: AppLocalizations.of(context)!.dialogActionConfirm,
+          text: context.l10n.dialogActionConfirm,
           onPressed: () => Navigator.pop(context, (_sortKey, _sortOrder)),
         ),
       ],
@@ -715,7 +704,7 @@ class _InputUrlDialogState extends State<InputUrlDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       icon: const Icon(Icons.insert_link, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.inputUrlDialogTitle),
+      title: Text(context.l10n.inputUrlDialogTitle),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -742,9 +731,7 @@ class _InputUrlDialogState extends State<InputUrlDialog> {
 
   Future<void> _confirm(String value) async {
     if (!_validate(value)) {
-      setState(
-        () => _errorText = AppLocalizations.of(context)!.errorInvalidUrl,
-      );
+      setState(() => _errorText = context.l10n.errorInvalidUrl);
       return;
     }
     Navigator.pop(context, _normalize(value));
@@ -756,7 +743,7 @@ extension RecentFilesSortKeyDisplayString on RecentFilesSortKey {
     RecentFilesSortKey.lastOpened => AppLocalizations.of(
       context,
     )!.sortKeyLastOpened,
-    RecentFilesSortKey.name => AppLocalizations.of(context)!.sortKeyName,
+    RecentFilesSortKey.name => context.l10n.sortKeyName,
     RecentFilesSortKey.location => AppLocalizations.of(
       context,
     )!.sortKeyLocation,
@@ -765,8 +752,8 @@ extension RecentFilesSortKeyDisplayString on RecentFilesSortKey {
 
 extension SortOrderDisplayString on SortOrder {
   String toDisplayString(BuildContext context) => switch (this) {
-    SortOrder.ascending => AppLocalizations.of(context)!.sortOrderAscending,
-    SortOrder.descending => AppLocalizations.of(context)!.sortOrderDescending,
+    SortOrder.ascending => context.l10n.sortOrderAscending,
+    SortOrder.descending => context.l10n.sortOrderDescending,
   };
 }
 

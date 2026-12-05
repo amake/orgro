@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/actions/actions.dart';
 import 'package:orgro/src/actions/appearance.dart';
 import 'package:orgro/src/agenda/settings.dart';
@@ -10,6 +9,7 @@ import 'package:orgro/src/components/list.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/entitlements.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -19,9 +19,7 @@ class SettingsPage extends StatelessWidget {
     return LockedBarrier(
       child: Scaffold(
         appBar: AppBar(
-          title: DeveloperAccess(
-            child: Text(AppLocalizations.of(context)!.settingsScreenTitle),
-          ),
+          title: DeveloperAccess(child: Text(context.l10n.settingsScreenTitle)),
           systemOverlayStyle: .light,
         ),
         body: ListView(
@@ -29,51 +27,35 @@ class SettingsPage extends StatelessWidget {
               [
                     if (kFreemium) ...[
                       ListHeader(
-                        title: Text(
-                          AppLocalizations.of(context)!.settingsSectionPurchase,
-                        ),
+                        title: Text(context.l10n.settingsSectionPurchase),
                       ),
                       EntitlementsSettingListItems(),
                       const Divider(),
                     ],
                     if (!kWalledGarden) ...[
                       ListHeader(
-                        title: Text(
-                          AppLocalizations.of(context)!.settingsSectionDonate,
-                        ),
+                        title: Text(context.l10n.settingsSectionDonate),
                       ),
                       const DonateSettingListItem(),
                       const Divider(),
                     ],
                     ListHeader(
-                      title: Text(
-                        AppLocalizations.of(context)!.settingsSectionAppearance,
-                      ),
+                      title: Text(context.l10n.settingsSectionAppearance),
                     ),
                     const AppearanceSettingListItem(),
                     const Divider(),
                     ListHeader(
-                      title: Text(
-                        AppLocalizations.of(context)!
-                            .settingsSectionDefaultText,
-                      ),
+                      title: Text(context.l10n.settingsSectionDefaultText),
                     ),
                     const FontFamilySettingListItem(),
                     const TextScaleSettingListItem(),
                     const _TextPreview(),
                     const Divider(),
-                    ListHeader(
-                      title: Text(
-                        AppLocalizations.of(context)!.settingsSectionAgenda,
-                      ),
-                    ),
+                    ListHeader(title: Text(context.l10n.settingsSectionAgenda)),
                     const NotificationsListItems(),
                     const Divider(),
                     ListHeader(
-                      title: Text(
-                        AppLocalizations.of(context)!
-                            .settingsSectionDataManagement,
-                      ),
+                      title: Text(context.l10n.settingsSectionDataManagement),
                     ),
                     const ClearCachesListItem(),
                     const ResetPermissionsListItem(),
@@ -111,7 +93,7 @@ class _TextPreviewState extends State<_TextPreview> {
     super.didChangeDependencies();
     if (!_inited) {
       _controller.text = _prefs.textPreviewString.isEmpty
-          ? AppLocalizations.of(context)!.settingsItemDefaultTextPreviewString
+          ? context.l10n.settingsItemDefaultTextPreviewString
           : _prefs.textPreviewString;
       // Listen after initialization to avoid triggering onTextChanged
       // immediately and calling setState during build.

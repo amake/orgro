@@ -5,7 +5,6 @@ import 'package:app_settings/app_settings.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/preferences.dart';
 import 'package:orgro/src/util.dart';
@@ -59,9 +58,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
     return Column(
       children: [
         CheckboxListTile(
-          title: Text(
-            AppLocalizations.of(context)!.settingsItemEnableAgendaPrompts,
-          ),
+          title: Text(context.l10n.settingsItemEnableAgendaPrompts),
           value: agendaPromptEnabled,
           onChanged: (value) async {
             if (value == null) return;
@@ -74,10 +71,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
         ),
         if (_permissionsGranted == false)
           ListTile(
-            title: Text(
-              AppLocalizations.of(context)!
-                  .settingsItemGrantNotificationPermissions,
-            ),
+            title: Text(context.l10n.settingsItemGrantNotificationPermissions),
             onTap: () async {
               await _prefs().setAgendaOSNotificationsEnabled(true);
               final granted = await requestNotificationPermissions();
@@ -88,9 +82,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
             },
           ),
         CheckboxListTile(
-          title: Text(
-            AppLocalizations.of(context)!.settingsItemEnableAgendaNotifications,
-          ),
+          title: Text(context.l10n.settingsItemEnableAgendaNotifications),
           enabled: _permissionsGranted == true,
           value: _prefs().agendaOSNotificationsEnabled,
           onChanged: (value) async {
@@ -106,9 +98,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
           },
         ),
         ListTile(
-          title: Text(
-            AppLocalizations.of(context)!.settingsItemEventNotificationTime,
-          ),
+          title: Text(context.l10n.settingsItemEventNotificationTime),
           subtitle: Text(
             _prefs().eventNotificationTime.toDisplayString(context),
           ),
@@ -134,10 +124,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
           },
         ),
         ListTile(
-          title: Text(
-            AppLocalizations.of(context)!
-                .settingsItemAllDayEventNotificationTime,
-          ),
+          title: Text(context.l10n.settingsItemAllDayEventNotificationTime),
           subtitle: Text(
             _prefs().allDayEventNotificationTime.toDisplayString(context),
           ),
@@ -166,11 +153,10 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
           ListTile(
             title: Text(
               _pendingNotifications == null
-                  ? AppLocalizations.of(context)!.settingsItemLoading
-                  : AppLocalizations.of(context)!
-                        .settingsItemInspectNotifications(
-                          _pendingNotifications!.length,
-                        ),
+                  ? context.l10n.settingsItemLoading
+                  : context.l10n.settingsItemInspectNotifications(
+                      _pendingNotifications!.length,
+                    ),
             ),
             onTap: _hasNotifications
                 ? () {
@@ -187,9 +173,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
           ),
         if (_hasNotifications && developerMode)
           ListTile(
-            title: Text(
-              AppLocalizations.of(context)!.settingsItemClearNotifications,
-            ),
+            title: Text(context.l10n.settingsItemClearNotifications),
             onTap: () async {
               await clearAllNotifications();
               await _load();
@@ -197,8 +181,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      AppLocalizations.of(context)!
-                          .snackbarMessageNotificationsCleared,
+                      context.l10n.snackbarMessageNotificationsCleared,
                     ),
                   ),
                 );
@@ -207,7 +190,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
           ),
         if (_prefs().agendaFileJsons.isNotEmpty)
           ListTile(
-            title: Text(AppLocalizations.of(context)!.settingsItemClearAgenda),
+            title: Text(context.l10n.settingsItemClearAgenda),
             onTap: () async {
               final result = await showDialog<bool>(
                 context: context,
@@ -220,10 +203,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      AppLocalizations.of(context)!
-                          .snackbarMessageAgendaCleared,
-                    ),
+                    content: Text(context.l10n.snackbarMessageAgendaCleared),
                   ),
                 );
               }
@@ -239,7 +219,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
   }) async {
     if (!_prefs().agendaOSNotificationsEnabled) return;
 
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = context.l10n;
     final accessibleDirs = _prefs(.accessibleDirs).data.accessibleDirs;
     await setNotificationsForAllAgendaDocuments(
       _prefs().agendaFileJsons,
@@ -253,7 +233,7 @@ class _NotificationsListItemsState extends State<NotificationsListItems> {
 
 extension _EventNotificationTimeDisplayString on EventNotificationTime {
   String toDisplayString(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final loc = context.l10n;
     return switch (this) {
       .atEventTime => loc.eventNotificationTimeAtEventTime,
       .fiveMinutesBefore => loc.eventNotificationTimeFiveMinutesBefore,
@@ -276,7 +256,7 @@ final _kExemplarNotificationDateTime = DateTime.now().startOfDay().copyWith(
 extension _AllDayEventNotificationTimeDisplayString
     on AllDayEventNotificationTime {
   String toDisplayString(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final loc = context.l10n;
     return switch (this) {
       .onDayOfEvent => loc.allDayEventNotificationTimeAtEventTime,
       .oneDayBefore => loc.allDayEventNotificationTimeOneDayBefore,
@@ -295,12 +275,10 @@ class _PendingNotificationsDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconSize = 16.0;
     final iconColor = Theme.of(context).hintColor;
-    final locale = AppLocalizations.of(context)!.localeName;
+    final locale = context.l10n.localeName;
     final dateTimeFormat = DateFormat.yMd(locale).add_jm();
     return AlertDialog(
-      title: Text(
-        AppLocalizations.of(context)!.settingsDialogNotificationsTitle,
-      ),
+      title: Text(context.l10n.settingsDialogNotificationsTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView.builder(
@@ -377,7 +355,7 @@ class _ClearAgendaFilesDialog extends StatelessWidget {
     ).data.agendaFileJsons;
     return AlertDialog(
       icon: const Icon(Icons.warning, applyTextScaling: true),
-      title: Text(AppLocalizations.of(context)!.confirmClearAgendaDialogTitle),
+      title: Text(context.l10n.confirmClearAgendaDialogTitle),
       content: SizedBox(
         width: .maxFinite,
         child: Column(
@@ -386,8 +364,9 @@ class _ClearAgendaFilesDialog extends StatelessWidget {
           crossAxisAlignment: .start,
           children: [
             Text(
-              AppLocalizations.of(context)!
-                  .confirmClearAgendaDialogMessage(agendaFileJsons.length),
+              context.l10n.confirmClearAgendaDialogMessage(
+                agendaFileJsons.length,
+              ),
             ),
             Flexible(
               child: ListView(
@@ -403,8 +382,7 @@ class _ClearAgendaFilesDialog extends StatelessWidget {
       actions: [
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.confirmClearAgendaActionClear
-                .toUpperCase(),
+            context.l10n.confirmClearAgendaActionClear.toUpperCase(),
             style: TextStyle(
               color: Theme.of(context).colorScheme.error,
               fontWeight: FontWeight.w500,
@@ -414,8 +392,7 @@ class _ClearAgendaFilesDialog extends StatelessWidget {
         ),
         ListTile(
           title: Text(
-            AppLocalizations.of(context)!.confirmClearAgendaActionCancel
-                .toUpperCase(),
+            context.l10n.confirmClearAgendaActionCancel.toUpperCase(),
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
           onTap: () => Navigator.of(context).pop(false),

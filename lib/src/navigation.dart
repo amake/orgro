@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/components/view_settings.dart';
 import 'package:orgro/src/data_source.dart';
@@ -12,6 +11,7 @@ import 'package:orgro/src/routes/document.dart';
 import 'package:orgro/src/routes/narrow.dart';
 import 'package:orgro/src/routes/routes.dart';
 import 'package:orgro/src/serialization.dart';
+import 'package:orgro/src/util.dart';
 
 Future<void> loadHttpUrl(
   BuildContext context,
@@ -141,8 +141,7 @@ Future<OrgTree?> showTextEditor(
               child: EditorPage(
                 docId: dataSource.id,
                 text: text,
-                title: AppLocalizations.of(context)!
-                    .pageTitleEditing(dataSource.name),
+                title: context.l10n.pageTitleEditing(dataSource.name),
                 requestFocus: requestFocus,
               ),
             ),

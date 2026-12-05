@@ -12,6 +12,7 @@ import 'package:orgro/src/pages/pages.dart';
 import 'package:orgro/src/preferences.dart';
 import 'package:orgro/src/quick_actions.dart';
 import 'package:orgro/src/routes/routes.dart';
+import 'package:orgro/src/util.dart';
 import 'package:orgro/theme.dart';
 
 final startKey = GlobalKey<StartPageState>();
@@ -98,7 +99,7 @@ class _MyApp extends StatelessWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: !kScreenshotMode,
-      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+      onGenerateTitle: (context) => context.l10n.appTitle,
       theme: orgroLightTheme,
       darkTheme: orgroDarkTheme,
       themeMode: Preferences.of(context, PrefsAspect.appearance).themeMode,

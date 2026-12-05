@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/app_purchase.dart';
 import 'package:orgro/src/fonts.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 import 'package:path_provider/path_provider.dart';
 
 Future<void> clearCaches() async => await Future.wait([
@@ -45,16 +45,14 @@ class ClearCachesListItem extends StatelessWidget {
       PrefsAspect.customization,
     ).developerMode;
     return ListTile(
-      title: Text(AppLocalizations.of(context)!.settingsActionClearCache),
+      title: Text(context.l10n.settingsActionClearCache),
       onLongPress: devMode
           ? () async {
               await superClearCaches();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      AppLocalizations.of(context)!.snackbarMessageCacheCleared,
-                    ),
+                    content: Text(context.l10n.snackbarMessageCacheCleared),
                   ),
                 );
               }
@@ -64,11 +62,7 @@ class ClearCachesListItem extends StatelessWidget {
         await clearCaches();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.snackbarMessageCacheCleared,
-              ),
-            ),
+            SnackBar(content: Text(context.l10n.snackbarMessageCacheCleared)),
           );
         }
       },

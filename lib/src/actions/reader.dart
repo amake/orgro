@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuItem<VoidCallback> readerModeMenuItem(
   BuildContext context, {
@@ -9,7 +9,7 @@ PopupMenuItem<VoidCallback> readerModeMenuItem(
   return CheckedPopupMenuItem<VoidCallback>(
     checked: enabled,
     value: () => onChanged(!enabled),
-    child: Text(AppLocalizations.of(context)!.menuItemReaderMode),
+    child: Text(context.l10n.menuItemReaderMode),
   );
 }
 
@@ -26,7 +26,7 @@ class ReaderModeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipReaderMode,
+      tooltip: context.l10n.tooltipReaderMode,
       icon: const Icon(Icons.chrome_reader_mode),
       color: enabled ? Theme.of(context).colorScheme.secondary : null,
       onPressed: () => onChanged(!enabled),

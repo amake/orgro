@@ -1,6 +1,5 @@
 import 'package:app_settings/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/data_source.dart';
@@ -56,13 +55,9 @@ extension AgendaHandler on DocumentPageState {
 void _complainAboutDenied(BuildContext context) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      content: Text(
-        AppLocalizations.of(context)!
-            .snackbarMessageNeedsNotificationsPermissions,
-      ),
+      content: Text(context.l10n.snackbarMessageNeedsNotificationsPermissions),
       action: SnackBarAction(
-        label: AppLocalizations.of(context)!
-            .snackbarActionGrantNotificationsPermissions
+        label: context.l10n.snackbarActionGrantNotificationsPermissions
             .toUpperCase(),
         onPressed: () async {
           if (!await requestNotificationPermissions()) {
@@ -91,7 +86,7 @@ final _setNotifications = debounce1((BuildContext context) async {
 
   final dataSource = DocumentProvider.of(context).dataSource;
   final doc = DocumentProvider.of(context).doc;
-  final localizations = AppLocalizations.of(context)!;
+  final localizations = context.l10n;
 
   try {
     await setNotificationsForDocument((

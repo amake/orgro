@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/actions/actions.dart';
 import 'package:orgro/src/actions/geometry.dart';
 import 'package:orgro/src/actions/wakelock.dart';
@@ -217,7 +216,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
   List<Widget> _onSectionSlide(BuildContext context, OrgSection section) {
     return [
       ResponsiveSlidableAction(
-        label: AppLocalizations.of(context)!.sectionActionCycleTodo,
+        label: context.l10n.sectionActionCycleTodo,
         icon: Icons.repeat,
         onPressed: () {
           final orgSettings = OrgSettings.of(context).settings;
@@ -284,7 +283,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
     final scopedViewSettings = viewSettings.forScope(scopeKey);
     if (!searchMode || _biggishScreen) {
       yield IconButton(
-        tooltip: AppLocalizations.of(context)!.tooltipCycleVisibility,
+        tooltip: context.l10n.tooltipCycleVisibility,
         icon: const Icon(Icons.repeat),
         onPressed: () =>
             OrgController.of(context)
@@ -597,7 +596,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
             children: [
               if (!_transclusion)
                 FloatingActionButton(
-                  tooltip: AppLocalizations.of(context)!.tooltipEditDocument,
+                  tooltip: context.l10n.tooltipEditDocument,
                   onPressed: () {
                     if (scrolling) return;
                     doEdit();
@@ -607,7 +606,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
                   child: const Icon(Icons.edit),
                 ),
               BadgableFloatingActionButton(
-                tooltip: AppLocalizations.of(context)!.tooltipSearchDocument,
+                tooltip: context.l10n.tooltipSearchDocument,
                 badgeVisible: searchDelegate.hasQuery,
                 onPressed: () {
                   if (scrolling) return;
@@ -659,19 +658,14 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
   void _showMissingEncryptionKeySnackBar(BuildContext context) =>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.snackbarMessageNeedsEncryptionKey,
-          ),
+          content: Text(context.l10n.snackbarMessageNeedsEncryptionKey),
           action: SnackBarAction(
-            label: AppLocalizations.of(context)!
-                .snackbarActionEnterEncryptionKey
-                .toUpperCase(),
+            label: context.l10n.snackbarActionEnterEncryptionKey.toUpperCase(),
             onPressed: () async {
               final password = await showDialog<String>(
                 context: context,
                 builder: (context) => InputPasswordDialog(
-                  title: AppLocalizations.of(context)!
-                      .inputEncryptionPasswordDialogTitle,
+                  title: context.l10n.inputEncryptionPasswordDialogTitle,
                 ),
               );
               if (password == null || !context.mounted) return;
@@ -778,10 +772,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
           if (doWrite) {
             await time('write', () => source.write(markup));
             if (mounted) {
-              showErrorSnackBar(
-                context,
-                AppLocalizations.of(context)!.savedMessage,
-              );
+              showErrorSnackBar(context, context.l10n.savedMessage);
             }
             bucket?.remove<String>(kRestoreDirtyDocumentKey);
             _dirty.value = false;
@@ -818,7 +809,7 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
       debugPrint('waiting for autosave to finish');
       await progressTask(
         context,
-        dialogTitle: AppLocalizations.of(context)!.savingProgressDialogTitle,
+        dialogTitle: context.l10n.savingProgressDialogTitle,
         task: writeFuture,
       );
       if (!_dirty.value) return;
@@ -854,10 +845,8 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
       final password = await showDialog<String>(
         context: context,
         builder: (context) => InputPasswordDialog(
-          title: AppLocalizations.of(context)!
-              .inputEncryptionPasswordDialogTitle,
-          bodyText: AppLocalizations.of(context)!
-              .inputEncryptionPasswordDialogBody,
+          title: context.l10n.inputEncryptionPasswordDialogTitle,
+          bodyText: context.l10n.inputEncryptionPasswordDialogBody,
         ),
       );
       if (!mounted) return;
@@ -905,8 +894,8 @@ class DocumentPageState extends State<DocumentPage> with RestorationMixin {
         message: isScratchDocument
             ? null
             : saveChangesPolicy == .deny
-            ? AppLocalizations.of(context)!.saveChangesDialogForbiddenMessage
-            : AppLocalizations.of(context)!.saveChangesDialogMessage,
+            ? context.l10n.saveChangesDialogForbiddenMessage
+            : context.l10n.saveChangesDialogMessage,
       ),
     );
 

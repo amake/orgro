@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/components/document_provider.dart';
+import 'package:orgro/src/util.dart';
 
 PopupMenuItem<VoidCallback> undoMenuItem(
   BuildContext context, {
@@ -9,7 +9,7 @@ PopupMenuItem<VoidCallback> undoMenuItem(
   return PopupMenuItem<VoidCallback>(
     value: onChanged,
     enabled: DocumentProvider.of(context).canUndo,
-    child: Text(AppLocalizations.of(context)!.menuItemUndo),
+    child: Text(context.l10n.menuItemUndo),
   );
 }
 
@@ -20,6 +20,6 @@ PopupMenuItem<VoidCallback> redoMenuItem(
   return PopupMenuItem<VoidCallback>(
     value: onChanged,
     enabled: DocumentProvider.of(context).canRedo,
-    child: Text(AppLocalizations.of(context)!.menuItemRedo),
+    child: Text(context.l10n.menuItemRedo),
   );
 }

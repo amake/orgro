@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_charset_detector/flutter_charset_detector.dart';
 import 'package:http/http.dart' as http;
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/debug.dart';
 import 'package:orgro/src/error.dart';
 import 'package:orgro/src/util.dart';
@@ -71,8 +70,8 @@ class WebDataSource extends DataSource {
       } else {
         throw OrgroError(
           'Unexpected HTTP response: ${response.statusCode} ${response.reasonPhrase}',
-          localizedMessage: (context) => AppLocalizations.of(context)!
-              .errorUnexpectedHttpResponse(
+          localizedMessage: (context) =>
+              context.l10n.errorUnexpectedHttpResponse(
                 '${response.statusCode} ${response.reasonPhrase}',
               ),
         );
@@ -182,7 +181,7 @@ class NativeDataSource extends DataSource {
       throw OrgroError(
         'Can’t resolve path relative to this document',
         localizedMessage: (context) =>
-            AppLocalizations.of(context)!.errorCannotResolveRelativePath,
+            context.l10n.errorCannotResolveRelativePath,
       );
     }
     // TODO(aaron): See if we can resolve to a non-existent file for writing
@@ -194,8 +193,7 @@ class NativeDataSource extends DataSource {
       throw OrgroError(
         '$relativePath resolved to a non-file: $resolved',
         localizedMessage: (context) =>
-            AppLocalizations.of(context)!
-                .errorPathResolvedToNonFile(relativePath, resolved.uri),
+            context.l10n.errorPathResolvedToNonFile(relativePath, resolved.uri),
       );
     }
     return NativeDataSource(

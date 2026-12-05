@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/actions/actions.dart';
 import 'package:orgro/src/assets.dart';
 import 'package:orgro/src/components/dialogs.dart';
@@ -14,6 +13,7 @@ import 'package:orgro/src/pages/pages.dart';
 import 'package:orgro/src/pages/start/remembered_files.dart';
 import 'package:orgro/src/pages/start/util.dart';
 import 'package:orgro/src/preferences.dart';
+import 'package:orgro/src/util.dart';
 
 const _kOrgProtocolSchemes = [
   'org-protocol-debug',
@@ -38,10 +38,7 @@ bool isValidCapturePayload(Uri uri) {
 Future<void> captureUri(BuildContext context, Uri uri) async {
   if (!isValidCapturePayload(uri)) {
     debugPrint('Invalid capture URI: $uri');
-    showErrorSnackBar(
-      context,
-      AppLocalizations.of(context)!.snackbarMessageInvalidCaptureUri,
-    );
+    showErrorSnackBar(context, context.l10n.snackbarMessageInvalidCaptureUri);
     return;
   }
   final rememberedFiles = RememberedFiles.of(context);
@@ -127,7 +124,7 @@ class _CaptureTargetDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(AppLocalizations.of(context)!.captureToDialogTitle),
+      title: Text(context.l10n.captureToDialogTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView.builder(
@@ -137,18 +134,14 @@ class _CaptureTargetDialog extends StatelessWidget {
               case .clipboard:
                 return ListTile(
                   leading: const Icon(Icons.copy, applyTextScaling: true),
-                  title: Text(
-                    AppLocalizations.of(context)!.captureToClipboardItem,
-                  ),
+                  title: Text(context.l10n.captureToClipboardItem),
                   onTap: () =>
                       Navigator.pop(context, (_CaptureTarget.clipboard, null)),
                 );
               case .scratch:
                 return ListTile(
                   leading: const Icon(Icons.add, applyTextScaling: true),
-                  title: Text(
-                    AppLocalizations.of(context)!.captureToNewDocumentItem,
-                  ),
+                  title: Text(context.l10n.captureToNewDocumentItem),
                   onTap: () =>
                       Navigator.pop(context, (_CaptureTarget.scratch, null)),
                 );
@@ -158,15 +151,11 @@ class _CaptureTargetDialog extends StatelessWidget {
                     Icons.folder_open,
                     applyTextScaling: true,
                   ),
-                  title: Text(
-                    AppLocalizations.of(context)!
-                        .captureToExistingFileToBeChosen,
-                  ),
+                  title: Text(context.l10n.captureToExistingFileToBeChosen),
                   onTap: () async {
                     final (:result, :succeeded) = await progressTask(
                       context,
-                      dialogTitle: AppLocalizations.of(context)!
-                          .preparingProgressDialogTitle,
+                      dialogTitle: context.l10n.preparingProgressDialogTitle,
                       task: pickFile(),
                     );
                     if (result != null) {

@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/attachments.dart';
 import 'package:orgro/src/components/document_provider.dart';
 import 'package:orgro/src/data_source.dart';
@@ -98,8 +97,7 @@ class _ContextMenuItemsWithImagePasteState
           if (hasImageData) {
             items.insertMaybeAfter(
               IOSSystemContextMenuItemCustom(
-                title: AppLocalizations.of(context)!.pasteImageContextMenuTitle
-                    .toTitleCase(),
+                title: context.l10n.pasteImageContextMenuTitle.toTitleCase(),
                 onPressed: _doPaste,
               ),
               where: (item) => item is IOSSystemContextMenuItemPaste,
@@ -115,7 +113,7 @@ class _ContextMenuItemsWithImagePasteState
           items.insertMaybeAfter(
             ContextMenuButtonItem(
               type: ContextMenuButtonType.paste,
-              label: AppLocalizations.of(context)!.pasteImageContextMenuTitle,
+              label: context.l10n.pasteImageContextMenuTitle,
               onPressed: _doPaste,
             ),
             where: (item) => item.type == ContextMenuButtonType.paste,
@@ -162,7 +160,7 @@ Future<List<String>?> saveImagesFromClipboard(
     debugPrint('Unsupported data source: ${dataSource.runtimeType}');
     showErrorSnackBar(
       context,
-      AppLocalizations.of(context)!.errorUnsupportedDataSource(dataSource),
+      context.l10n.errorUnsupportedDataSource(dataSource),
     );
     return null;
   }
@@ -194,7 +192,7 @@ Future<String?> saveImageFromKeyboard(
     debugPrint('Unsupported data source: ${dataSource.runtimeType}');
     showErrorSnackBar(
       context,
-      AppLocalizations.of(context)!.errorUnsupportedDataSource(dataSource),
+      context.l10n.errorUnsupportedDataSource(dataSource),
     );
     return null;
   }
@@ -224,13 +222,10 @@ Future<void> _showDirectoryPermissionsSnackBar(BuildContext context) async {
 
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      content: Text(
-        AppLocalizations.of(context)!.snackbarMessageNeedsDirectoryPermissions,
-      ),
+      content: Text(context.l10n.snackbarMessageNeedsDirectoryPermissions),
       action: showAction
           ? SnackBarAction(
-              label: AppLocalizations.of(context)!.snackbarActionGrantAccess
-                  .toUpperCase(),
+              label: context.l10n.snackbarActionGrantAccess.toUpperCase(),
               onPressed: () => doPickDirectory(context),
             )
           : null,
@@ -254,10 +249,7 @@ Future<bool> pasteImagesFromClipboard(
   if (fileNames.isEmpty) {
     debugPrint('No files were saved from the clipboard');
     if (context.mounted) {
-      showErrorSnackBar(
-        context,
-        AppLocalizations.of(context)!.pasteImageErrorNoFiles,
-      );
+      showErrorSnackBar(context, context.l10n.pasteImageErrorNoFiles);
     }
     return false;
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:org_flutter/org_flutter.dart';
-import 'package:orgro/l10n/app_localizations.dart';
+import 'package:orgro/src/util.dart';
 
 typedef MessageBuilder = String Function(BuildContext);
 
@@ -12,25 +12,23 @@ class OrgroError implements Exception {
           OrgParserError(result: final result) => OrgroError(
             'Parser error',
             localizedMessage: (context) =>
-                AppLocalizations.of(context)!.errorOrgParser(result.toString()),
+                context.l10n.errorOrgParser(result.toString()),
           ),
           OrgExecutionError(code: final code, cause: final cause) => OrgroError(
             'Execution error',
             localizedMessage: (context) =>
-                AppLocalizations.of(context)!
-                    .errorOrgExecution(cause.toString(), code),
+                context.l10n.errorOrgExecution(cause.toString(), code),
           ),
           OrgTimeoutError(code: final code, timeLimit: final limit) =>
             OrgroError(
               'Timeout error',
               localizedMessage: (context) =>
-                  AppLocalizations.of(context)!
-                      .errorOrgTimeout(limit.inMilliseconds, code),
+                  context.l10n.errorOrgTimeout(limit.inMilliseconds, code),
             ),
           OrgArgumentError(item: final item) => OrgroError(
             'Argument error',
             localizedMessage: (context) =>
-                AppLocalizations.of(context)!.errorOrgArgument(item.toString()),
+                context.l10n.errorOrgArgument(item.toString()),
           ),
         };
       default:

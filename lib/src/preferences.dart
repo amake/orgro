@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:orgro/l10n/app_localizations.dart';
 import 'package:orgro/src/agenda/agenda.dart';
 import 'package:orgro/src/components/dialogs.dart';
 import 'package:orgro/src/components/remembered_files.dart';
@@ -316,8 +315,7 @@ class _AppPreferences extends InheritedPreferences {
     } else {
       throw OrgroError(
         'Unknown type: $T',
-        localizedMessage: (context) =>
-            AppLocalizations.of(context)!.errorUnknownType(T),
+        localizedMessage: (context) => context.l10n.errorUnknownType(T),
       );
     }
   }
@@ -1088,7 +1086,7 @@ class ResetPreferencesListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(AppLocalizations.of(context)!.settingsActionResetPreferences),
+      title: Text(context.l10n.settingsActionResetPreferences),
       onTap: () async {
         final result = await showDialog<bool>(
           context: context,
@@ -1099,9 +1097,7 @@ class ResetPreferencesListItem extends StatelessWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.snackbarMessagePreferencesReset,
-              ),
+              content: Text(context.l10n.snackbarMessagePreferencesReset),
             ),
           );
         }
@@ -1116,7 +1112,7 @@ class ResetPermissionsListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(AppLocalizations.of(context)!.settingsActionResetPermissions),
+      title: Text(context.l10n.settingsActionResetPermissions),
       onTap: () async {
         final prefs = Preferences.of(context, PrefsAspect.accessibleDirs);
         await prefs.clearAccessibleDirs();
@@ -1128,9 +1124,7 @@ class ResetPermissionsListItem extends StatelessWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.snackbarMessagePermissionsReset,
-              ),
+              content: Text(context.l10n.snackbarMessagePermissionsReset),
             ),
           );
         }
