@@ -25,23 +25,19 @@ extension AgendaHandler on DocumentPageState {
   };
 
   Future<void> addToAgenda() async {
-    await setAgendaFile();
-    await enableNotifications();
-  }
-
-  Future<void> enableNotifications() async {
-    if (!Preferences.of(context, .agenda).agendaOSNotificationsEnabled) {
-      debugPrint('Notifications are disabled in preferences');
-      return;
-    }
-    if (!await checkNotificationPermissions()) {
-      final granted = await requestNotificationPermissions();
-      if (!granted) {
-        if (mounted) _complainAboutDenied(context);
-        debugPrint('User denied notification permissions');
-        return;
+    if (Preferences.of(context, .agenda).agendaOSNotificationsEnabled) {
+      final havePermissions = await checkNotificationPermissions();
+      if (!havePermissions) {
+        final granted = await requestNotificationPermissions();
+        if (!granted) {
+          // Don't show a snackbar here, because setting the agenda file will
+          // trigger a call to setNotifications, which will show a snackbar if
+          // permissions are denied.
+          debugPrint('User denied notification permissions');
+        }
       }
     }
+    await setAgendaFile();
   }
 
   Future<void> setAgendaFile() => Preferences.of(
