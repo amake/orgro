@@ -84,7 +84,11 @@ extension CitationHandler on DocumentPageState {
       try {
         final resolved = await dataSource.resolveRelative(bibFile);
         final content = await resolved.content;
-        final entries = BibTeXDefinition().build().parse(content).value;
+        final entries = BibTeXDefinition()
+            .build()
+            .parse(content)
+            .value
+            .whereType<BibTeXEntry>();
         for (final entry in entries) {
           if (remainingKeys.contains(entry.key)) {
             results.add(entry);
@@ -119,7 +123,8 @@ List<String> extractBibliograpies(OrgTree tree) {
 
 extension EntryPresentation on BibTeXEntry {
   String? getPrettyValue(String? key) {
-    final value = fields[key];
+    if (key == null) return null;
+    final value = getRaw(key);
     if (value == null) return null;
     var result = value.replaceAll(RegExp(r'\s+'), ' ');
     while (true) {
@@ -166,7 +171,8 @@ extension EntryPresentation on BibTeXEntry {
   }
 
   String getDetails() {
-    final detailValues = fields.keys
+    final detailValues = fields
+        .map((f) => f.key)
         .where((key) => key != 'title')
         .map(getPrettyValue)
         .where((value) {
