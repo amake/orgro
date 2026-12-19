@@ -26,7 +26,6 @@ profile: run
 
 .PHONY: clean
 clean: ## Clean project
-clean:
 	$(flutter) clean
 
 .PHONY: test
