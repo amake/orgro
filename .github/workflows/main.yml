@@ -28,7 +28,7 @@ jobs:
   l10n-check:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Install tools
       run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends aspell-en
