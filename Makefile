@@ -41,6 +41,10 @@ test-watch:
 	fswatch -0 -e '*~$$' -e '/\.#' -e '#$$' lib test \
 		| xargs -0 -I {} bash -c '$(flutter) test $$([[ {} =~ test/.* ]] && echo {})'
 
+.PHONY: test-build
+test-build:
+	$(flutter) build apk $(dart_defines) --debug
+
 .PHONY: generate
 generate:
 	$(flutter) pub get

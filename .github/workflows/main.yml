@@ -20,10 +20,12 @@ jobs:
       run: flutter pub get
     - name: Format check
       run: make format-check dart=dart
-    - name: Dirty check
-      run: make dirty-check flutter=flutter
     - name: Run tests
       run: make test flutter=flutter
+    - name: Build Android debug APK
+      run: make test-build flutter=flutter
+    - name: Dirty check
+      run: make dirty-check flutter=flutter
 
   l10n-check:
     runs-on: ubuntu-latest
