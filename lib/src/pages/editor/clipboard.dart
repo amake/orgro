@@ -237,12 +237,7 @@ Future<bool> pasteImagesFromClipboard(
   BuildContext context,
   TextEditingController controller,
 ) async {
-  final doc = OrgDocument.parse(controller.value.text);
-  var offset = controller.value.selection.baseOffset;
-  if (offset > 0 && offset == controller.value.text.length) {
-    offset -= 1;
-  }
-  final attachRelPath = getAttachmentRelativePathAtOffset(context, doc, offset);
+  final attachRelPath = _attachmentRelativePathAtSelection(context, controller);
 
   final fileNames = await saveImagesFromClipboard(context, attachRelPath);
   if (fileNames == null) return false;
@@ -253,14 +248,7 @@ Future<bool> pasteImagesFromClipboard(
     }
     return false;
   }
-  final value = insertImageLinks(
-    controller.value,
-    fileNames,
-    asAttachment: attachRelPath != null,
-  );
-  if (value == null) return false;
-  controller.value = value;
-  return true;
+  return _insertSavedImageLinks(controller, fileNames, attachRelPath);
 }
 
 Future<bool> pasteImagesFromKeyboard(
@@ -268,17 +256,34 @@ Future<bool> pasteImagesFromKeyboard(
   KeyboardInsertedContent content,
   TextEditingController controller,
 ) async {
+  final attachRelPath = _attachmentRelativePathAtSelection(context, controller);
+  final fileName = await saveImageFromKeyboard(context, content, attachRelPath);
+  if (fileName == null) return false;
+  return _insertSavedImageLinks(controller, [fileName], attachRelPath);
+}
+
+String? _attachmentRelativePathAtSelection(
+  BuildContext context,
+  TextEditingController controller,
+) {
   final doc = OrgDocument.parse(controller.value.text);
   var offset = controller.value.selection.baseOffset;
   if (offset > 0 && offset == controller.value.text.length) {
     offset -= 1;
   }
-  final attachRelPath = getAttachmentRelativePathAtOffset(context, doc, offset);
-  final fileName = await saveImageFromKeyboard(context, content, attachRelPath);
-  if (fileName == null) return false;
-  final value = insertImageLinks(controller.value, [
-    fileName,
-  ], asAttachment: attachRelPath != null);
+  return getAttachmentRelativePathAtOffset(context, doc, offset);
+}
+
+bool _insertSavedImageLinks(
+  TextEditingController controller,
+  List<String> fileNames,
+  String? attachRelPath,
+) {
+  final value = insertImageLinks(
+    controller.value,
+    fileNames,
+    asAttachment: attachRelPath != null,
+  );
   if (value == null) return false;
   controller.value = value;
   return true;
