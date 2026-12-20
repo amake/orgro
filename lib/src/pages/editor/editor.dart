@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:orgro/src/actions/common.dart';
 import 'package:orgro/src/components/dialogs.dart';
@@ -83,6 +87,39 @@ class _EditorPageState extends State<EditorPage> with RestorationMixin {
   @override
   void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_controller, 'controller');
+
+    // Android may recreate the editor after the picker intent destroys MainActivity.
+    if (Platform.isAndroid) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_retrieveLostPickerData());
+      });
+    }
+  }
+
+  Future<void> _retrieveLostPickerData() async {
+    try {
+      final response = await ImagePicker().retrieveLostData();
+      if (!mounted || response.isEmpty) return;
+
+      final files = response.files;
+      if (files != null && files.isNotEmpty) {
+        await insertImagesFromPicker(
+          context,
+          files.map((file) => file.path).toList(growable: false),
+          _controller.value,
+        );
+        return;
+      }
+
+      final exception = response.exception;
+      if (exception != null) throw exception;
+      if (files == null) {
+        throw StateError('Lost image picker data contained no files or error');
+      }
+    } catch (e, s) {
+      logError(e, s);
+      if (mounted) showErrorSnackBar(context, e);
+    }
   }
 
   @override
