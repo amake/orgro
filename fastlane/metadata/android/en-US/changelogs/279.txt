@@ -1,0 +1,2 @@
+- Add photo select and camera capture buttons to editor
+- Bug fixes

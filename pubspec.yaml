@@ -1,6 +1,6 @@
 name: orgro
 description: An Org Mode file viewer
-version: 2.7.6+278
+version: 2.8.0+279
 homepage: https://orgro.org
 
 publish_to: none
