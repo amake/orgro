@@ -37,7 +37,7 @@ private func hasClipboardImageData(_ call: FlutterMethodCall, _ result: @escapin
 }
 
 private func saveClipboardImages(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) throws {
-    guard let args = call.arguments as? [String:Any?] else {
+    guard let args = call.arguments as? [String:Any] else {
         result(FlutterError(code: "MissingArgs", message: "Required arguments missing", details: "\(call.method) requires 'requestId'"))
         return
     }
@@ -46,7 +46,7 @@ private func saveClipboardImages(_ call: FlutterMethodCall, _ result: @escaping 
         return
     }
     guard let relativePath = args["relativePath"] as? String? else {
-        result(FlutterError(code: "MissingArg", message: "Required argument missing", details: "\(call.method) requires 'relativePath'"))
+        result(FlutterError(code: "InvalidArg", message: "Invalid argument", details: "\(call.method) requires 'relativePath' to be a string when provided"))
         return
     }
     guard let filenamePrefix = args["filenamePrefix"] as? String else {
@@ -61,8 +61,8 @@ private func saveClipboardImages(_ call: FlutterMethodCall, _ result: @escaping 
 
     var isStale: Bool = false
     var url = try URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &isStale)
-    if relativePath != nil {
-        url = url.appending(path: relativePath!, directoryHint: .isDirectory)
+    if let relativePath = relativePath {
+        url = url.appending(path: relativePath, directoryHint: .isDirectory)
     }
 
     try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)

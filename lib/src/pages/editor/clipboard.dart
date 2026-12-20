@@ -26,7 +26,7 @@ Future<List<String>> saveClipboardImages({
     'saveClipboardImages',
     {
       'dirIdentifier': dirIdentifier,
-      'relativePath': relativePath,
+      'relativePath': ?relativePath,
       'filenamePrefix': filenamePrefix,
     },
   );
@@ -78,7 +78,7 @@ Future<String?> saveKeyboardImage({
 }) async {
   return await _channel.invokeMethod<String>('saveKeyboardImage', {
     'dirIdentifier': dirIdentifier,
-    'relativePath': relativePath,
+    'relativePath': ?relativePath,
     'filenamePrefix': filenamePrefix,
     'mimeType': content.mimeType,
     'uri': content.uri.toString(),

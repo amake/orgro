@@ -36,10 +36,6 @@ suspend fun handleClipboardMethod(call: MethodCall, result: MethodChannel.Result
                     return@withContext
                 }
                 val relativePath = call.argument<String?>("relativePath")
-                if (!call.hasArgument("relativePath")) {
-                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'relativePath'")
-                    return@withContext
-                }
                 val filenamePrefix = call.argument<String>("filenamePrefix")
                 if (filenamePrefix == null) {
                     result.error("MissingArg", "Required argument missing", "${call.method} requires 'filenamePrefix'")
@@ -54,10 +50,6 @@ suspend fun handleClipboardMethod(call: MethodCall, result: MethodChannel.Result
                     return@withContext
                 }
                 val relativePath = call.argument<String?>("relativePath")
-                if (!call.hasArgument("relativePath")) {
-                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'relativePath'")
-                    return@withContext
-                }
                 val filenamePrefix = call.argument<String>("filenamePrefix")
                 if (filenamePrefix == null) {
                     result.error("MissingArg", "Required argument missing", "${call.method} requires 'filenamePrefix'")
@@ -77,10 +69,6 @@ suspend fun handleClipboardMethod(call: MethodCall, result: MethodChannel.Result
                     return@withContext
                 }
                 val relativePath = call.argument<String?>("relativePath")
-                if (!call.hasArgument("relativePath")) {
-                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'relativePath'")
-                    return@withContext
-                }
                 val filenamePrefix = call.argument<String>("filenamePrefix")
                 if (filenamePrefix == null) {
                     result.error("MissingArg", "Required argument missing", "${call.method} requires 'filenamePrefix'")
