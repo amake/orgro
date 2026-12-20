@@ -33,6 +33,43 @@ Future<List<String>> saveClipboardImages({
   return result ?? [];
 }
 
+Future<List<String>?> saveImagePickerImages(
+  BuildContext context,
+  List<String> filePaths,
+  String? relativePath,
+) async {
+  final dataSource = DocumentProvider.of(context).dataSource;
+  if (dataSource is! NativeDataSource) {
+    debugPrint('Unsupported data source: ${dataSource.runtimeType}');
+    showErrorSnackBar(
+      context,
+      context.l10n.errorUnsupportedDataSource(dataSource),
+    );
+    return null;
+  }
+
+  if (dataSource.needsToResolveParent) {
+    await _showDirectoryPermissionsSnackBar(context);
+    return null;
+  }
+
+  final parent = dataSource.parentDirIdentifier;
+  if (parent == null) return null;
+
+  final now = DateTime.now().millisecondsSinceEpoch / 1000;
+  final filenamePrefix = 'insert_${now.toStringAsFixed(0)}';
+  final result = await _channel.invokeListMethod<String>(
+    'saveImagePickerImages',
+    {
+      'dirIdentifier': parent,
+      'relativePath': ?relativePath,
+      'filenamePrefix': filenamePrefix,
+      'filePaths': filePaths,
+    },
+  );
+  return result ?? [];
+}
+
 Future<String?> saveKeyboardImage({
   required String dirIdentifier,
   required String? relativePath,
@@ -243,6 +280,28 @@ Future<bool> pasteImagesFromClipboard(
   if (fileNames == null) return false;
   if (fileNames.isEmpty) {
     debugPrint('No files were saved from the clipboard');
+    if (context.mounted) {
+      showErrorSnackBar(context, context.l10n.pasteImageErrorNoFiles);
+    }
+    return false;
+  }
+  return _insertSavedImageLinks(controller, fileNames, attachRelPath);
+}
+
+Future<bool> insertImagesFromPicker(
+  BuildContext context,
+  List<String> filePaths,
+  TextEditingController controller,
+) async {
+  final attachRelPath = _attachmentRelativePathAtSelection(context, controller);
+  final fileNames = await saveImagePickerImages(
+    context,
+    filePaths,
+    attachRelPath,
+  );
+  if (fileNames == null) return false;
+  if (fileNames.isEmpty) {
+    debugPrint('No files were saved from the photo picker');
     if (context.mounted) {
       showErrorSnackBar(context, context.l10n.pasteImageErrorNoFiles);
     }

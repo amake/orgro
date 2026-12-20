@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:orgro/src/actions/actions.dart';
 import 'package:orgro/src/actions/common.dart';
@@ -30,6 +31,8 @@ class EditorActions extends StatelessWidget {
     MakeUnderlineIntent: MakeUnderlineAction(),
     MakeStrikethroughIntent: MakeStrikethroughAction(),
     MakeCodeIntent: MakeCodeAction(),
+    InsertPhotoIntent: InsertPhotoAction(),
+    TakePhotoIntent: TakePhotoAction(),
     InsertLinkIntent: InsertLinkAction(),
     InsertDateIntent: InsertDateAction(),
     MakeSubscriptIntent: MakeSubscriptAction(),
@@ -51,6 +54,28 @@ class EditorActions extends StatelessWidget {
         builder: (context) => Actions(actions: _actions, child: child),
       ),
     );
+  }
+}
+
+Future<void> _pickAndInsertPhotos(
+  BuildContext? context,
+  Future<List<XFile>> Function() pickPhotos,
+) async {
+  if (context == null) return;
+
+  final controller = _PrimaryTextEditingController.read(context);
+  try {
+    final images = await pickPhotos();
+    if (images.isEmpty || !context.mounted) return;
+
+    await insertImagesFromPicker(
+      context,
+      images.map((image) => image.path).toList(growable: false),
+      controller,
+    );
+  } catch (e, s) {
+    logError(e, s);
+    if (context.mounted) showErrorSnackBar(context, e);
   }
 }
 
@@ -237,6 +262,31 @@ class InsertHeadlineAction extends _TextEditingAction<InsertHeadlineIntent> {
   @override
   void invoke(covariant InsertHeadlineIntent intent, [BuildContext? context]) {
     _applyEdit(context, insertHeadline);
+  }
+}
+
+class InsertPhotoIntent extends Intent {
+  const InsertPhotoIntent();
+}
+
+class InsertPhotoAction extends ContextAction<InsertPhotoIntent> {
+  @override
+  void invoke(InsertPhotoIntent intent, [BuildContext? context]) async {
+    await _pickAndInsertPhotos(context, () => ImagePicker().pickMultiImage());
+  }
+}
+
+class TakePhotoIntent extends Intent {
+  const TakePhotoIntent();
+}
+
+class TakePhotoAction extends ContextAction<TakePhotoIntent> {
+  @override
+  void invoke(TakePhotoIntent intent, [BuildContext? context]) async {
+    await _pickAndInsertPhotos(context, () async {
+      final image = await ImagePicker().pickImage(source: .camera);
+      return [?image];
+    });
   }
 }
 

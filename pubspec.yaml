@@ -66,6 +66,7 @@ dependencies:
       ref: main
       path: in_app_purchase_stub_android
   material_ui: ^1.0.0
+  image_picker: ^1.2.4
 
 
 dev_dependencies:

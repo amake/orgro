@@ -393,6 +393,22 @@ class _EditorToolbar extends StatelessWidget {
                       ),
                     ),
                     IconButton(
+                      tooltip: context.l10n.tooltipInsertPhoto,
+                      icon: const Icon(Icons.add_photo_alternate),
+                      onPressed: Actions.handler(
+                        context,
+                        const InsertPhotoIntent(),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: context.l10n.tooltipTakePhoto,
+                      icon: const Icon(Icons.photo_camera),
+                      onPressed: Actions.handler(
+                        context,
+                        const TakePhotoIntent(),
+                      ),
+                    ),
+                    IconButton(
                       tooltip: context.l10n.tooltipSubscript,
                       icon: const Icon(Icons.subscript),
                       onPressed: Actions.handler(

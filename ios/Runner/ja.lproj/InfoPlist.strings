@@ -1,0 +1,2 @@
+"NSPhotoLibraryUsageDescription" = "写真へのアクセスを許可すると、ドキュメントに写真を挿入できます。";
+"NSCameraUsageDescription" = "カメラへのアクセスを許可すると、撮影した写真をドキュメントに挿入できます。";

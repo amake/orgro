@@ -1465,6 +1465,18 @@ abstract class AppLocalizations {
   /// **'Redo'**
   String get tooltipRedo;
 
+  /// No description provided for @tooltipInsertPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert photo'**
+  String get tooltipInsertPhoto;
+
+  /// No description provided for @tooltipTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get tooltipTakePhoto;
+
   /// No description provided for @tooltipInsertHeadline.
   ///
   /// In en, this message translates to:

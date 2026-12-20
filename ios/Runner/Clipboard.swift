@@ -22,6 +22,8 @@ func handleClipboardMethod(call: FlutterMethodCall, result: @escaping FlutterRes
             hasClipboardImageData(call, result)
         case "saveClipboardImages":
             try saveClipboardImages(call, result)
+        case "saveImagePickerImages":
+            try saveImagePickerImages(call, result)
         default:
             // saveKeyboardImage handles an Android-only feature (keyboard image insertion)
             result(FlutterError(code: "UnsupportedMethod", message: "\(call.method) is not supported", details: nil))
@@ -84,6 +86,56 @@ private func saveClipboardImages(_ call: FlutterMethodCall, _ result: @escaping 
 
         result(results)
     }
+}
+
+private func saveImagePickerImages(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) throws {
+    guard let args = call.arguments as? [String:Any] else {
+        result(FlutterError(code: "MissingArgs", message: "Required arguments missing", details: "\(call.method) requires arguments"))
+        return
+    }
+    guard let dirIdentifier = args["dirIdentifier"] as? String else {
+        result(FlutterError(code: "MissingArg", message: "Required argument missing", details: "\(call.method) requires 'dirIdentifier'"))
+        return
+    }
+    guard let relativePath = args["relativePath"] as? String? else {
+        result(FlutterError(code: "InvalidArg", message: "Invalid argument", details: "\(call.method) requires 'relativePath' to be a string when provided"))
+        return
+    }
+    guard let filenamePrefix = args["filenamePrefix"] as? String else {
+        result(FlutterError(code: "MissingArg", message: "Required argument missing", details: "\(call.method) requires 'filenamePrefix'"))
+        return
+    }
+    guard let filePaths = args["filePaths"] as? [String] else {
+        result(FlutterError(code: "MissingArg", message: "Required argument missing", details: "\(call.method) requires 'filePaths'"))
+        return
+    }
+
+    guard let bookmark = Data(base64Encoded: dirIdentifier) else {
+        result(FlutterError(code: "Invalid identifier", message: "Unable to decode bookmark/identifier.", details: nil))
+        return
+    }
+
+    var isStale: Bool = false
+    var url = try URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &isStale)
+    if let relativePath = relativePath {
+        url = url.appending(path: relativePath, directoryHint: .isDirectory)
+    }
+
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+
+    var results: [String] = []
+    for (i, path) in filePaths.enumerated() {
+        let source = URL(fileURLWithPath: path)
+        let ext = source.pathExtension.isEmpty ? "jpg" : source.pathExtension
+        let fileName = "\(filenamePrefix)_\(i).\(ext)"
+        try FileManager.default.copyItem(
+            at: source,
+            to: url.appendingPathComponent(fileName)
+        )
+        results.append(fileName)
+    }
+
+    result(results)
 }
 
 private func handleProvider(_ provider: NSItemProvider, _ process: (_ data: Data, _ type: UTType) async throws -> Void) async {

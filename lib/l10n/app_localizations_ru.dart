@@ -824,6 +824,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tooltipRedo => 'Redo';
 
   @override
+  String get tooltipInsertPhoto => 'Insert photo';
+
+  @override
+  String get tooltipTakePhoto => 'Take photo';
+
+  @override
   String get tooltipInsertHeadline => 'Insert headline';
 
   @override

@@ -12,6 +12,7 @@ import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.util.Log
 import android.webkit.MimeTypeMap
+import java.io.File
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.Dispatchers
@@ -45,6 +46,29 @@ suspend fun handleClipboardMethod(call: MethodCall, result: MethodChannel.Result
                     return@withContext
                 }
                 result.success(saveClipboardImages(dirIdentifier, relativePath, filenamePrefix, context))
+            }
+            "saveImagePickerImages" -> {
+                val dirIdentifier = call.argument<String>("dirIdentifier")
+                if (dirIdentifier == null) {
+                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'dirIdentifier'")
+                    return@withContext
+                }
+                val relativePath = call.argument<String?>("relativePath")
+                if (!call.hasArgument("relativePath")) {
+                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'relativePath'")
+                    return@withContext
+                }
+                val filenamePrefix = call.argument<String>("filenamePrefix")
+                if (filenamePrefix == null) {
+                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'filenamePrefix'")
+                    return@withContext
+                }
+                val filePaths = call.argument<List<String>>("filePaths")
+                if (filePaths == null) {
+                    result.error("MissingArg", "Required argument missing", "${call.method} requires 'filePaths'")
+                    return@withContext
+                }
+                result.success(saveImagePickerImages(dirIdentifier, relativePath, filenamePrefix, filePaths, context))
             }
             "saveKeyboardImage" -> {
                 val dirIdentifier = call.argument<String>("dirIdentifier")
@@ -155,6 +179,44 @@ private suspend fun saveClipboardImages(
         }
     }
     return@withContext results
+}
+
+private suspend fun saveImagePickerImages(
+    dirIdentifier: String,
+    relativePath: String?,
+    filenamePrefix: String,
+    filePaths: List<String>,
+    context: Context
+): List<String> = withContext(Dispatchers.IO) {
+    val parent = dirIdentifier.toUri().let {
+        if (relativePath == null) it
+        else mkdirp(it, relativePath, context)
+    }
+
+    val mimeTypeMap = MimeTypeMap.getSingleton()
+    val results = mutableListOf<String>()
+    for ((i, path) in filePaths.withIndex()) {
+        val source = File(path)
+        if (!source.isFile) throw IllegalArgumentException("Image file does not exist: $path")
+
+        val ext = source.extension.ifEmpty { "jpg" }
+        val mimeType = mimeTypeMap.getMimeTypeFromExtension(ext.lowercase()) ?: "image/jpeg"
+        val fileName = "${filenamePrefix}_$i.$ext"
+        val imageFile = DocumentsContract.createDocument(
+            context.contentResolver,
+            parent,
+            mimeType,
+            fileName
+        ) ?: throw IllegalStateException("Failed to create image file $fileName")
+
+        val output = context.contentResolver.openOutputStream(imageFile)
+            ?: throw IllegalStateException("Failed to open image file $fileName")
+        output.use { outputStream ->
+            source.inputStream().use { input -> input.copyTo(outputStream) }
+        }
+        results.add(fileName)
+    }
+    results
 }
 
 // Largely copied from file_picker_writable and reusing some functions from same

@@ -66,6 +66,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow access to photos so you can insert them into documents.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Allow access to the camera so you can take photos to insert into documents.</string>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

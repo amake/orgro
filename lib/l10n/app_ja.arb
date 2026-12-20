@@ -287,6 +287,8 @@
   "tooltipApplyChanges": "変更を適用する",
   "tooltipUndo": "元に戻す",
   "tooltipRedo": "やり直す",
+  "tooltipInsertPhoto": "写真を挿入",
+  "tooltipTakePhoto": "写真を撮影",
   "tooltipInsertHeadline": "見出しを挿入",
   "tooltipToggleUnorderedList": "箇条書きリストの切替",
   "tooltipToggleOrderedList": "番号付きリストの切替",

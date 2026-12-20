@@ -796,6 +796,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tooltipRedo => 'やり直す';
 
   @override
+  String get tooltipInsertPhoto => '写真を挿入';
+
+  @override
+  String get tooltipTakePhoto => '写真を撮影';
+
+  @override
   String get tooltipInsertHeadline => '見出しを挿入';
 
   @override

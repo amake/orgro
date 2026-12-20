@@ -830,6 +830,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tooltipRedo => 'Повторити';
 
   @override
+  String get tooltipInsertPhoto => 'Insert photo';
+
+  @override
+  String get tooltipTakePhoto => 'Take photo';
+
+  @override
   String get tooltipInsertHeadline => 'Вставити заголовок';
 
   @override

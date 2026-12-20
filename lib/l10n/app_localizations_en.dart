@@ -822,6 +822,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tooltipRedo => 'Redo';
 
   @override
+  String get tooltipInsertPhoto => 'Insert photo';
+
+  @override
+  String get tooltipTakePhoto => 'Take photo';
+
+  @override
   String get tooltipInsertHeadline => 'Insert headline';
 
   @override
@@ -1765,6 +1771,12 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get tooltipRedo => 'Redo';
 
   @override
+  String get tooltipInsertPhoto => 'Insert photo';
+
+  @override
+  String get tooltipTakePhoto => 'Take photo';
+
+  @override
   String get tooltipInsertHeadline => 'Insert headline';
 
   @override
@@ -2706,6 +2718,12 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
 
   @override
   String get tooltipRedo => 'Redo';
+
+  @override
+  String get tooltipInsertPhoto => 'Insert photo';
+
+  @override
+  String get tooltipTakePhoto => 'Take photo';
 
   @override
   String get tooltipInsertHeadline => 'Insert headline';
